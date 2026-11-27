@@ -1,0 +1,1017 @@
+/* innskin – Webseite
+   Alle Farben und Schriften stehen hier oben als Varianten.
+   Welche Variante gilt, steht oben in index.html im <html>-Tag
+   (data-farben, data-schrift, data-fotos, data-ecken).
+   Sobald Lea sich entschieden hat, bleibt nur die gewählte Variante übrig. */
+
+/* ================= FARBEN ================= */
+/* Rollen: grund = Seitenfläche, zwei = zweite Fläche, karte = Kästen,
+   text, dunkel = dunkle Flächen und Knöpfe, auf-dunkel = Schrift darauf,
+   akzent = kleine Labels, akzent-hell = Labels auf dunkel, leise = Nebentext,
+   linie / linie-stark = Trennlinien. */
+
+:root,
+[data-farben="espresso"] {           /* Espresso & Creme – Instagram-Marke */
+  --grund: #F6EFE8; --zwei: #EFE4DA; --karte: #FBF6F2;
+  --text: #2E211C; --dunkel: #3B2A24; --auf-dunkel: #F6EFE8;
+  --akzent: #7E4C3D; --akzent-hell: #C9AE9C; --leise: #8A6754;
+  --linie: #E6D5C6; --linie-stark: #C9AE9C;
+}
+[data-farben="mokka"] {              /* Mokka & Karamell – wie Cycle 28 */
+  --grund: #F5EFE6; --zwei: #EADFD2; --karte: #FBF7F1;
+  --text: #3A2A21; --dunkel: #5A3D2E; --auf-dunkel: #F5EFE6;
+  --akzent: #8E6143; --akzent-hell: #D9B99B; --leise: #8C6A55;
+  --linie: #E3D6C7; --linie-stark: #CDB8A3;
+}
+[data-farben="schwarzweiss"] {       /* Schwarz & Weiß – wie Flyer und Lyon Street */
+  --grund: #F7F6F3; --zwei: #ECEAE5; --karte: #FFFFFF;
+  --text: #1A1A1A; --dunkel: #161616; --auf-dunkel: #F7F6F3;
+  --akzent: #5E5A55; --akzent-hell: #A9A49C; --leise: #6B6660;
+  --linie: #DEDBD5; --linie-stark: #B9B5AE;
+}
+[data-farben="salbei"] {             /* Salbei & Leinen – die grünen Samtkissen im Studio */
+  --grund: #F4F1EA; --zwei: #E7E6DA; --karte: #FBFAF5;
+  --text: #2B2E25; --dunkel: #474F3D; --auf-dunkel: #F4F1EA;
+  --akzent: #5F6A4A; --akzent-hell: #C8CDB4; --leise: #6E6A5C;
+  --linie: #DEDCCF; --linie-stark: #BFC0AA;
+}
+[data-farben="rose"] {               /* Rosé & Puder – weich und hell */
+  --grund: #F8F1EE; --zwei: #F0E1DC; --karte: #FDF8F6;
+  --text: #3B2B2B; --dunkel: #5E3F40; --auf-dunkel: #F8F1EE;
+  --akzent: #9A625C; --akzent-hell: #E2BDB5; --leise: #8E6B68;
+  --linie: #EAD8D2; --linie-stark: #D5B7AF;
+}
+
+/* ================= SCHRIFTEN ================= */
+/* titel = Überschriften, text = Fließtext. ts gleicht unterschiedlich große
+   Schriften aus. em = wie das betonte Wort in Überschriften aussieht. */
+
+:root {                              /* Cormorant Garamond + Manrope */
+  --schrift-titel: "Cormorant Garamond", Georgia, serif; --schrift-text: "Manrope", system-ui, sans-serif;
+  --titel-gewicht: 300; --titel-versal: none; --titel-sperrung: -0.01em; --ts: 1;
+  --em-stil: italic; --em-gewicht: inherit; --em-farbe: inherit;
+}
+
+/* Text nur für Google und Vorlesehilfen (z. B. ausgeschriebene Überschrift hinter dem Logo) */
+.nur-lesbar { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ================= ECKEN ================= */
+:root, [data-ecken="eckig"] { --rund-knopf: 2px; --rund-flaeche: 2px; }
+[data-ecken="weich"] { --rund-knopf: 999px; --rund-flaeche: 18px; }
+
+/* ================= GRUNDLAGEN ================= */
+
+:root {
+  /* feines Filmkorn (Helligkeitsrauschen) – im Kopfbereich und auf den Behandlungs-Bildern */
+  --korn: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='k'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.4' intercept='-.7'/><feFuncG type='linear' slope='2.4' intercept='-.7'/><feFuncB type='linear' slope='2.4' intercept='-.7'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23k)'/></svg>");
+  --markierung: #F6E7B8;
+  --weiss: #FFFFFF;
+  --breite: 1240px;
+  --rand: clamp(16px, 4vw, 48px);
+  --kopf-hoehe: 64px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-personen .person { transition: none; } }
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font-family: var(--schrift-text);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s, color .3s;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+/* Inhaltsbreite = Breite des großen innskin-Logos im Kopfbereich (94 % der Bühne, höchstens 1504 px) */
+.innen { width: min(94%, 1504px); margin: 0 auto; }
+
+/* ---------- Schrift ---------- */
+
+h1, h2, h3, .satz {
+  font-family: var(--schrift-titel); font-weight: var(--titel-gewicht);
+  text-transform: var(--titel-versal); letter-spacing: var(--titel-sperrung);
+  line-height: 1.05; margin: 0;
+}
+h2 { font-size: calc(clamp(38px, 5.4vw, 68px) * var(--ts)); }
+h3 { font-size: calc(28px * var(--ts)); }
+h2 em, h3 em, .satz em {
+  font-style: var(--em-stil); font-weight: var(--em-gewicht); color: var(--em-farbe);
+}
+
+.label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--akzent); margin: 0 0 20px;
+}
+.stern { width: 14px; height: 14px; flex: none; fill: currentColor; }
+
+/* noch nicht bestätigte Angaben sichtbar markieren */
+.offen { background: var(--markierung); color: #2E211C; padding: 0 4px; border-radius: 2px; }
+
+/* ---------- Knöpfe ---------- */
+
+.knopf {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 26px; border-radius: var(--rund-knopf);
+  background: var(--dunkel); color: var(--auf-dunkel);
+  font-family: var(--schrift-text); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  text-decoration: none; border: 1px solid var(--dunkel); cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.knopf:hover { background: var(--akzent); border-color: var(--akzent); }
+.knopf.hell { background: transparent; color: var(--dunkel); }
+.knopf.hell:hover { background: var(--dunkel); color: var(--auf-dunkel); }
+.knopf.auf-dunkel { background: var(--auf-dunkel); color: var(--dunkel); border-color: var(--auf-dunkel); }
+.knopf.auf-dunkel:hover { background: var(--akzent-hell); border-color: var(--akzent-hell); }
+
+.knopf-reihe { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Kopfzeile ---------- */
+
+/* Die Menüleiste ist oben erst unsichtbar (dort steht die Meta-Zeile des Kopfbereichs)
+   und gleitet herein, sobald die Meta-Zeile weggescrollt ist. */
+.kopf {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  /* Milchglas: durchscheinend, stark weichgezeichnet, mit feiner heller Kante */
+  background: color-mix(in srgb, var(--grund) 55%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  border-bottom: 1px solid rgb(255 255 255 / .45);
+  box-shadow: 0 8px 30px rgb(46 33 28 / .06);
+  transform: translateY(-100%); visibility: hidden;
+  transition: transform .45s cubic-bezier(.2,.7,.1,1), visibility 0s linear .45s;
+}
+.kopf.sichtbar, .kopf:has(:focus-visible) {   /* nur bei Tastatur-Fokus, nicht nach einem Mausklick */
+   transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2,.7,.1,1), visibility 0s; }
+.kopf .innen {
+  height: var(--kopf-hoehe);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+}
+.menue { display: flex; gap: 28px; }
+.menue a, .kopf-rechts a.text {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none;
+}
+.menue a:hover, .kopf-rechts a.text:hover { color: var(--akzent); }
+.kopf-logo { opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.kopf.gescrollt .kopf-logo { opacity: 1; transform: none; pointer-events: auto; }
+.kopf-logo svg { display: block; height: 18px; width: 107px; fill: currentColor; }
+.kopf-rechts { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
+.kopf-rechts .knopf { padding: 11px 18px; }
+.menue-knopf {
+  display: none; align-items: center; gap: 8px; padding: 10px 2px; border: 0; background: none; cursor: pointer;
+  font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+}
+.menue-knopf span { display: block; width: 18px; height: 1px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; transition: box-shadow .2s, transform .2s; }
+.kopf.offen .menue-knopf span { box-shadow: none; transform: rotate(45deg); }
+.kopf.offen .menue-knopf span::after { content: ""; display: block; width: 18px; height: 1px; background: currentColor; transform: rotate(-90deg); }
+
+/* ---------- Kopfbereich (Editorial) ---------- */
+/* Freigestellte Frau (Foto + Maske) vor einem warmen Studio-Hintergrund,
+   das große Logo liegt hinter ihr, darüber ein feines Filmkorn.
+   --W = Breite der Bühne; alle Maße hängen daran, damit Logo und Person
+   bei jeder Bildschirmbreite genau übereinander liegen. */
+
+/* Hintergrund: Standard ist das ruhige Beige mit ganz leichtem Verlauf (data-hg="beige");
+   Blüten-Bild und die Töne aus Leas Referenzen bleiben in der Design-Auswahl umschaltbar */
+:root, [data-hg="rosesand"] { --hero-hg: #DCC6B4; }   /* Rosé-Sand – Alma di Alba Produktfotos */
+[data-hg="creme"]           { --hero-hg: #E3D8C6; }   /* Creme-Beige – Aesop */
+[data-hg="sand"]            { --hero-hg: #D6C8AC; }   /* Sand – Aesop */
+[data-hg="pfirsich"]        { --hero-hg: #EAD9C1; }   /* Pfirsich-Creme – Skincare-Feed */
+[data-hg="taupe"]           { --hero-hg: #C5AC98; }   /* Taupe – Alma di Alba, dunkler */
+[data-hg="beige"]           { --hero-hg: #E6D5C6; }   /* Beige (Creme dunkel aus dem Marken-Steckbrief) – Standard */
+[data-hg="bild"]            { --hero-hg: #E6D5C6; }   /* Bild: weiche, verschwommene Blüte */
+[data-hg="bild"] .hero { background: var(--hero-hg); }
+/* Beige: nur ein Hauch Verlauf – hinter der Person minimal heller, zu den Rändern minimal tiefer */
+[data-hg="beige"] .hero { background: radial-gradient(75% 100% at 52% 62%,
+    color-mix(in srgb, var(--hero-hg), #fff 9%) 0%,
+    var(--hero-hg) 60%,
+    color-mix(in srgb, var(--hero-hg), #000 3%) 100%); }
+
+/* Bild-Hintergrund, ruhig und ohne Effekte */
+.hero-hg { display: none; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+[data-hg="bild"] .hero-hg { display: block; }
+.hero-hg .hg-bild { position: absolute; inset: 0; background: url("../bilder/hero-hintergrund.jpg") center / cover no-repeat; }
+/* Beige (Creme dunkel #E6D5C6 aus dem Marken-Steckbrief) zu 40 % darüber, damit der Hintergrund ruhiger und weniger kontrastreich wirkt */
+.hero-hg::after { content: ""; position: absolute; inset: 0; background: var(--hero-hg); opacity: .4; }
+.hero-meta { position: relative; z-index: 1; }
+
+.hero {
+  container-type: inline-size;
+  --W: min(100cqw, 1600px);
+  position: relative; color: var(--text);
+  overflow-x: clip;   /* Fotos der Models ragen seitlich über die Bühne – nicht über den Bildschirmrand hinaus */
+  /* wie ein Studio-Hintergrund, über die ganze Bildschirmbreite: Mitte etwas heller, Ränder etwas tiefer */
+  background: radial-gradient(70% 95% at 54% 62%,
+    color-mix(in srgb, var(--hero-hg), #fff 22%) 0%,
+    var(--hero-hg) 55%,
+    color-mix(in srgb, var(--hero-hg), #000 8%) 100%);
+  padding: clamp(14px, 2vw, 24px) 0 0;
+}
+.hero-meta {
+  width: calc(var(--W) * .94); margin: 0 auto;
+  display: flex; justify-content: space-between; gap: 16px; padding: 11px 0;
+  border-top: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+}
+.hero-meta a { text-decoration: none; }
+.hero-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.hero-buehne {
+  position: relative; width: var(--W); height: calc(var(--W) * .706); margin: 0 auto;
+  overflow-x: visible; overflow-y: clip;   /* unten abschneiden, seitlich darf die Person auslaufen */
+}
+.hero-logo { position: absolute; z-index: 2; top: calc(var(--W) * .02); left: calc(var(--W) * .03); width: calc(var(--W) * .94); margin: 0; font-size: inherit; }
+.hero-logo svg { display: block; width: 100%; height: auto; }
+.hero-logo .bs { fill: currentColor; }
+
+/* Personen. Die Box entspricht dem ersten Foto; jede Person sitzt darin mit gleich hohem Kopf
+   (--l/--t/--b/--h). Die aktive Person kommt weich herein: leicht unscharf und minimal größer. */
+.hero-personen { position: absolute; z-index: 3; left: 0; bottom: 0; width: 100%; height: calc(var(--W) * .5628); transform-origin: 50% 100%; }
+.hero-personen .person {
+  position: absolute; left: var(--l); top: var(--t); width: var(--b); height: var(--h);
+  opacity: 0; transform: scale(1.035); filter: blur(6px); transform-origin: 47% 42%;
+  transition: opacity 1.8s ease, transform 2.8s cubic-bezier(.2,.7,.1,1), filter 1.8s ease;
+}
+.hero-personen .person.aktiv { opacity: 1; transform: none; filter: none; }
+
+/* Vorlauf beim Laden (seite.js): die anderen Personen blitzen in harten Schnitten auf (.blitz),
+   bis .fertig gesetzt ist; dann kommt die erste Frau herein und bleibt.
+   Letzter Übergang (Mann → Frau), von Lea gewählt: „Abblenden“ – der Mann blendet schnell aus
+   (ohne Unschärfe und Zoom), einen Moment ist nur Beige zu sehen, dann blendet die Frau ruhig ein.
+   Notfall: falls das Skript nicht läuft, erscheint die Frau nach 8 s trotzdem. */
+.vorlauf .hero-personen { animation: none; }
+.vorlauf .hero-personen:not(.fertig) .person { transition: none; }
+.vorlauf .hero-personen:not(.fertig) .person.aktiv { opacity: 0; transform: none; filter: none; animation: notfall .8s ease 8s forwards; }
+.vorlauf .hero-personen:not(.fertig) .person.blitz { opacity: 1; transform: none; filter: none; }
+@keyframes notfall { to { opacity: 1; } }
+.vorlauf .hero-personen.fertig .person:not(.aktiv) { transform: none; filter: none; transition: opacity .4s cubic-bezier(.4, 0, .6, 1); }
+.vorlauf .hero-personen.fertig .person.aktiv { transition: opacity 1s cubic-bezier(.4, 0, .2, 1) .3s; }
+
+/* Filmkorn über dem ganzen Kopfbereich */
+.hero-korn {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .32; mix-blend-mode: overlay;
+  background-image: var(--korn);
+}
+
+/* „Cosmetic by Esther & Melek“ rechtsbündig direkt unter dem Logo, in der gut lesbaren Textschrift */
+.hero-unterzeile {
+  position: absolute; z-index: 6; right: calc(var(--W) * .03); top: calc(var(--W) * .1893); margin: 0;
+  font-family: var(--schrift-text); font-weight: 500; text-transform: uppercase; letter-spacing: .16em; line-height: 1; text-align: right;
+  font-size: clamp(11px, calc(var(--W) * .0128), 20px);
+  margin-right: -.16em; /* Sperrung am Zeilenende ausgleichen, damit es bündig mit dem Logo endet */
+}
+
+/* links: Slogan (nach Meleks eigenen Worten „wohl fühlen in ihrer Haut“) und Termin */
+.hero-rahmen { position: relative; z-index: 1; width: var(--W); margin: 0 auto; }
+.hero-zeile { position: absolute; z-index: 6; left: calc(var(--W) * .03); top: calc(var(--W) * .37); width: calc(var(--W) * .26); }
+.hero-slogan {
+  margin: 0;
+  font-family: var(--schrift-titel); font-weight: var(--titel-gewicht);
+  text-transform: var(--titel-versal); letter-spacing: var(--titel-sperrung);
+  font-size: calc(var(--W) * .036 * var(--ts)); line-height: 1.06;
+}
+.hero-slogan em { font-style: var(--em-stil); font-weight: var(--em-gewicht); color: var(--em-farbe); }
+.hero-zeile .knopf { margin-top: calc(var(--W) * .022); }
+
+/* ---------- Animationen im Kopfbereich ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-meta { animation: einblenden .9s ease .1s both; }
+  .hero-personen { animation: bild-auf 1.8s cubic-bezier(.2,.7,.1,1) both; }
+  .hero .bs { transform-box: fill-box; animation: steigen 1.2s cubic-bezier(.2,.75,.15,1) both; animation-delay: calc(.55s + var(--i) * .08s); }
+  .hero-unterzeile { animation: hochkommen 1s cubic-bezier(.2,.75,.15,1) 1.3s both; }
+  .hero-slogan { animation: hochkommen 1s cubic-bezier(.2,.75,.15,1) 1.7s both; }
+  .hero .uz { transform-box: fill-box; animation: auftauchen .7s ease both; animation-delay: calc(1.6s + var(--i) * .03s); }
+  .hero-zeile .knopf { animation: hochkommen .9s cubic-bezier(.2,.75,.15,1) 2.1s both; }
+  .hero.neu, .hero.neu * { animation: none !important; }
+}
+@keyframes bild-auf { from { opacity: 0; scale: 1.04; } }
+@keyframes steigen { from { transform: translateY(115%); } }
+@keyframes zeichnen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes auftauchen { from { opacity: 0; transform: translateY(45%); } }
+@keyframes einblenden { from { opacity: 0; } }
+@keyframes hochkommen { from { opacity: 0; transform: translateY(24px); } }
+
+/* ---------- Laufband ---------- */
+
+.laufband { background: var(--dunkel); color: var(--auf-dunkel); overflow: hidden; padding: 14px 0; }
+.laufband-spur { display: flex; width: max-content; animation: lauf 48s linear infinite; }
+.laufband span {
+  display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+}
+.laufband .punkt { flex: none; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .75; }
+@keyframes lauf { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .laufband-spur { animation: none; } }
+
+/* ---------- Abschnitte ---------- */
+
+.abschnitt { padding: clamp(72px, 10vw, 140px) 0; }
+.abschnitt.zwei { background: var(--zwei); }
+.abschnitt.dunkel { background: var(--dunkel); color: var(--auf-dunkel); }
+.abschnitt.dunkel .label { color: var(--akzent-hell); }
+.kopfzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(36px, 5vw, 64px); }
+.kopfzeile p { max-width: 30em; margin: 0; color: var(--leise); }
+.mittig { text-align: center; }
+.mittig .label { justify-content: center; }
+
+/* ---------- Einleitung: vier Vorschläge (data-einleitung), ohne Bildchen im Text ---------- */
+.satz {
+  font-size: calc(clamp(30px, 4.2vw, 54px) * var(--ts)); line-height: 1.25;
+  max-width: 22em; margin: 0 auto 40px; text-align: center; text-wrap: balance;
+}
+.satz .leise { color: var(--leise); opacity: .75; }
+.ev { display: none; }
+[data-einleitung="schlicht"] .ev-schlicht, [data-einleitung="woerter"] .ev-woerter { display: block; }
+
+/* c) Editorial: kleine Zeile mit feiner Linie links, Satz groß rechts */
+[data-einleitung="editorial"] .ev-editorial {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: clamp(24px, 5vw, 80px); align-items: start;
+}
+.ev-editorial .label { display: block; margin: .55em 0 0; padding-top: 14px; border-top: 1px solid var(--linie-stark); }
+.ev-editorial .satz { text-align: left; margin: 0 0 30px; max-width: 16em; }
+.ev-bereiche {
+  display: flex; flex-wrap: wrap; row-gap: 8px; margin: 0 0 34px;
+  font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--leise);
+}
+.ev-bereiche span + span::before { content: "•"; margin: 0 16px; opacity: .7; }
+.ev-link {
+  display: inline-block; padding-bottom: 6px; border-bottom: 1px solid currentColor; color: var(--text); text-decoration: none;
+  font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+}
+.ev-link:hover { color: var(--akzent); }
+
+/* d) Mit Foto: ein ruhiges Foto der beiden, daneben der Satz */
+[data-einleitung="foto"] .ev-foto {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center;
+}
+.ev-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--rund-flaeche); }
+.ev-foto .satz { text-align: left; margin: 0 0 32px; max-width: 15em; font-size: calc(clamp(26px, 2.9vw, 40px) * var(--ts)); }
+
+/* b) Wort für Wort: die Wörter werden beim Scrollen nacheinander dunkel (seite.js) */
+.bewegung .ev-woerter .wort { opacity: .18; transition: opacity .5s ease; }
+.bewegung .ev-woerter .wort.an { opacity: 1; }
+
+/* Ruhige Einblendung beim Scrollen: sanft von unten, nacheinander (--e = Reihenfolge) */
+.bewegung [data-einblenden] {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 1.1s ease calc(var(--e, 0) * .16s), transform 1.4s cubic-bezier(.2, .75, .15, 1) calc(var(--e, 0) * .16s),
+              background .2s, color .2s, border-color .2s;
+}
+.bewegung [data-einblenden].sichtbar { opacity: 1; transform: none; }
+
+/* ---------- Behandlungen: vier hohe Bildfelder randlos nebeneinander (nach Leas le-atelier-Services) ---------- */
+/* Alle vier mit Bild und warmem Schleier, helle Schrift. Unten links (nicht über den Gesichtern): ein großes Wort
+   in der Überschrift-Schrift, darunter klein und gesperrt der Bereich, dann feine Linie, Nummer und Behandlungen. */
+.behandlungen-bereich { padding: 0; }   /* Felder schließen direkt an das dunkle Band an */
+/* Karussell: --sichtbar Felder nebeneinander, die Spur rückt per seite.js um eine Feldbreite weiter */
+.leistungen { --sichtbar: 4; position: relative; overflow: hidden; touch-action: pan-y; }   /* waagrechtes Wischen blättert, senkrecht scrollt die Seite */
+.leistungen-spur { display: flex; height: clamp(460px, 44vw, 720px); will-change: transform; }
+.leistungen-spur > .leistung { flex: 0 0 calc(100% / var(--sichtbar)); }
+.karussell-pfeil {
+  position: absolute; top: 50%; z-index: 2; translate: 0 -50%;
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: var(--weiss); font-size: 18px; line-height: 1;
+  background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .45);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: background .25s, color .25s;
+}
+.karussell-pfeil:hover, .karussell-pfeil:focus-visible { background: var(--weiss); color: var(--dunkel); }
+.karussell-pfeil.zurueck { left: 16px; }
+.karussell-pfeil.weiter { right: 16px; }
+.leistung {
+  position: relative; overflow: hidden; isolation: isolate; container-type: inline-size;
+  color: var(--weiss); text-decoration: none;
+}
+.leistung img {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.6s cubic-bezier(.2, .75, .15, 1), filter .8s ease;
+}
+/* leichter warmer Schleier über dem ganzen Bild – verschwindet beim Darüberfahren fast ganz */
+.leistung::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; transition: opacity .8s ease;
+  background: color-mix(in srgb, var(--dunkel) 16%, transparent);
+}
+/* Glow beim Darüberfahren: warmes, weiches Licht von oben */
+.leistung::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; transition: opacity .8s ease;
+  background: radial-gradient(90% 65% at 50% 28%, rgb(255 238 222 / .55), rgb(255 238 222 / 0) 70%);
+  mix-blend-mode: soft-light;
+}
+.leistung:hover img, .leistung:focus-visible img { transform: scale(1.04); filter: brightness(1.12) saturate(1.06); }
+.leistung:hover::before, .leistung:focus-visible::before { opacity: .15; }
+.leistung:hover::after, .leistung:focus-visible::after { opacity: 1; }
+.l-inhalt {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: clamp(20px, 8cqw, 34px) clamp(18px, 8cqw, 34px) clamp(20px, 9cqw, 36px);
+  /* dunkler Grund hinter der Schrift, bleibt auch beim Darüberfahren */
+  background: linear-gradient(0deg,
+    color-mix(in srgb, var(--dunkel) 82%, transparent) 0%,
+    color-mix(in srgb, var(--dunkel) 55%, transparent) 30%,
+    color-mix(in srgb, var(--dunkel) 0%, transparent) 62%);
+}
+/* Filmkorn über dem Bild, wie im Kopfbereich */
+.l-inhalt::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--korn); opacity: .32; mix-blend-mode: overlay;
+}
+.leistung h3 { margin-bottom: clamp(18px, 8cqw, 28px); text-shadow: 0 2px 30px rgb(0 0 0 / .18); }
+.l-wort {
+  display: block; font-size: calc(clamp(38px, 17cqw, 84px) * var(--ts)); line-height: .9; letter-spacing: -.01em;
+}
+.l-zusatz {
+  display: block; margin-top: clamp(10px, 4cqw, 14px);
+  font-family: var(--schrift-text); font-size: 10.5px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
+}
+.l-details {
+  display: flex; align-items: center; gap: clamp(12px, 5cqw, 20px);
+  padding-top: clamp(14px, 6cqw, 20px); border-top: 1px solid rgb(255 255 255 / .4);
+}
+.l-nr { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: clamp(26px, 11cqw, 42px); line-height: 1; }
+.l-details ul { list-style: none; margin: 0; padding: 0; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; line-height: 1.85; text-transform: uppercase; min-height: calc(3 * 1.85em); }   /* immer Platz für drei Zeilen – sonst sitzt „Haut“ (zwei Einträge) tiefer */
+
+/* ---------- Zwischenteil: Satz zur Haut, darunter zwei gerade Logo-Bänder, gegenläufig ---------- */
+.abschnitt.doppelband {
+  padding-bottom: clamp(56px, 7vw, 96px); overflow: hidden;
+  /* Leas Hauttextur als Hintergrund, mit leichtem Espresso-Schleier, damit die helle Schrift ruhig lesbar bleibt */
+  background: linear-gradient(color-mix(in srgb, var(--dunkel) 25%, transparent), color-mix(in srgb, var(--dunkel) 25%, transparent)),
+              url("../bilder/haut-textur.jpg") center / cover no-repeat, var(--dunkel);
+}
+.doppelband h2 { margin-bottom: 18px; }
+.doppelband-text { margin: 0 auto 32px; max-width: 30em; opacity: .85; }
+.doppelband .knopf-reihe { justify-content: center; }
+.baender { margin-top: clamp(56px, 7vw, 96px); display: grid; gap: 10px; }
+/* durchscheinend wie Glas: zarte Fläche, feine helle Kanten oben und unten */
+.band {
+  overflow: hidden; padding: 13px 0;
+  background: rgb(255 255 255 / .05);
+  border-top: 1px solid rgb(255 255 255 / .16); border-bottom: 1px solid rgb(255 255 255 / .16);
+}
+.band-spur { display: flex; width: max-content; animation: lauf 60s linear infinite; }
+.band.gegen .band-spur { animation-direction: reverse; }
+.band-spur span { display: inline-flex; align-items: center; gap: 26px; padding-right: 26px; }
+.mini-logo { display: block; height: 12px; width: auto; aspect-ratio: 124.18 / 20.88; fill: var(--auf-dunkel); opacity: .85; }
+.band .punkt { flex: none; width: 3px; height: 3px; border-radius: 50%; background: var(--auf-dunkel); opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .band-spur { animation: none; } }
+.knopf.linie-hell { background: transparent; color: var(--auf-dunkel); border-color: color-mix(in srgb, var(--auf-dunkel) 55%, transparent); }
+.knopf.linie-hell:hover { background: var(--auf-dunkel); color: var(--dunkel); border-color: var(--auf-dunkel); }
+
+/* ---------- Preise ---------- */
+
+.reiter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 48px; }
+.reiter button {
+  border: 1px solid var(--linie-stark); background: transparent; cursor: pointer;
+  padding: 10px 16px; border-radius: var(--rund-knopf);
+  font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+}
+.reiter button:hover { border-color: var(--dunkel); }
+.reiter button[aria-selected="true"] { background: var(--dunkel); border-color: var(--dunkel); color: var(--auf-dunkel); }
+.reiter button { flex: none; }
+
+.preisblatt[hidden] { display: none; }
+.preisblatt-intro { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 64px; margin-bottom: 40px; align-items: start; }
+.preisblatt-intro h3 { font-size: calc(clamp(34px, 4vw, 48px) * var(--ts)); }
+.preisblatt-intro p { margin: 0; max-width: 40em; color: var(--leise); font-size: 18px; line-height: 1.55; }
+
+.preisgruppen { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 7vw, 110px); align-items: start; }
+.preisgruppen h4 {
+  font-family: var(--schrift-text); font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  margin: 0 0 14px;
+}
+.preisliste { list-style: none; margin: 0; padding: 0; }
+.preisliste li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--linie); }
+.preisliste li:first-child { border-top: 1px solid var(--linie); }
+.preisliste .preis { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+.preis-hinweis { margin: 32px 0 0; font-size: 16px; color: var(--leise); }
+/* Foto als flacher Streifen zwischen Reitern und Preisen – die Preisliste bleibt im Vordergrund */
+.preisbild {
+  position: relative; margin: 0 0 40px; height: clamp(110px, 13.5vw, 210px);   /* flacher Streifen; das Foto füllt die volle Breite und wird nur in der Höhe beschnitten */
+  overflow: hidden; isolation: isolate; border-radius: var(--rund-flaeche); background: var(--linie);
+  scroll-margin-top: calc(var(--kopf-hoehe) + 80px);
+}
+/* Reiter laufen beim Scrollen oben mit (unter der Menüleiste), damit man jederzeit die Kategorie wechseln kann */
+#preise .reiter {
+  position: sticky; top: var(--kopf-hoehe); z-index: 3; padding-top: 16px;
+  background: color-mix(in srgb, var(--grund) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+#preise .reiter { margin-bottom: 28px; padding-bottom: 12px; }
+#preise .reiter button { font-size: 12.5px; }
+.preisblatt-intro { grid-template-columns: 1fr 1.4fr; }
+.preisgruppen:has(h4) { gap: 32px clamp(32px, 7vw, 110px); }
+.preisgruppen ul + h4 { margin-top: 36px; }   /* zweite Gruppe in derselben Spalte (z. B. „Außerdem“ unter Lash & Brow) */
+.preis-termin { margin-top: 44px; }
+.preisliste li { padding: 16px 0; gap: 24px; }
+.preisliste li > span:first-child { font-size: 17.5px; }
+.preisliste .dauer { display: block; margin-top: 4px; font-size: 14px; color: var(--leise); }
+.preisliste .info { display: block; margin-top: 4px; max-width: 34em; font-size: 14px; line-height: 1.45; color: var(--leise); }   /* kurze Beschreibung aus der Preisliste */
+.preisliste .dauer + .info { margin-top: 2px; }   /* Dauer klein unter dem Namen */
+.preisliste .preis { font-size: 18px; }
+
+/* Wechsel: das neue Bild kommt sanft aus der Unschärfe */
+.preisbild .pb {
+  position: absolute; inset: 0; opacity: 0; transform: scale(1.06); filter: blur(14px);
+  transition: opacity .8s ease, transform 1.3s cubic-bezier(.2, .75, .15, 1), filter .9s ease;
+}
+.preisbild .pb.aktiv { opacity: 1; transform: none; filter: none; }
+.preisbild .pb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.preisbild::after {   /* kräftigeres Filmkorn über dem ganzen Bild */
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image: var(--korn); opacity: .55; mix-blend-mode: overlay;
+}
+
+/* Reiter als nummerierte Knöpfe: Rahmen, Zeiger und Farbwechsel zeigen, dass man sie anklicken kann */
+.reiter { gap: 10px; counter-reset: kat; border-bottom: 0; }
+.reiter button {
+  position: relative; display: inline-flex; align-items: center; gap: 0;
+  border: 1px solid var(--linie-stark); border-radius: 999px; background: color-mix(in srgb, var(--karte) 70%, transparent);
+  padding: 11px 18px; color: var(--text); cursor: pointer; transition: background .2s, border-color .2s, color .2s;
+}
+.reiter button::before { counter-increment: kat; content: counter(kat, decimal-leading-zero); opacity: .55; margin-right: 8px; }
+.reiter button:hover { border-color: var(--dunkel); background: var(--karte); }
+.reiter button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.reiter button[aria-selected="true"] { background: var(--dunkel); border-color: var(--dunkel); color: var(--auf-dunkel); }
+.reiter button[aria-selected="true"]::before { opacity: .7; }
+#preise .kopfzeile { margin-bottom: 22px; }   /* Kategorien näher an „Unsere Preise“ */
+.reiter-hinweis { margin: 0 0 12px; font-size: 13px; color: var(--leise); }
+
+/* ===== Vorschläge für die Kategorie-Zeile (data-kategorien): leiste · text · kurz – alle in einer Zeile ===== */
+#preise .reiter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+#preise .reiter::-webkit-scrollbar { display: none; }
+.reiter .kurz { display: none; }
+.reiter button { white-space: nowrap; flex: none; }
+
+/* Leiste: ein gemeinsamer Rahmen, Felder gleich breit mit feinen Trennlinien, gewähltes Feld dunkel */
+[data-kategorien="leiste"] #preise .reiter {
+  gap: 0; padding: 4px; border: 1px solid var(--linie-stark); border-radius: 0;
+  background: color-mix(in srgb, var(--karte) 75%, transparent); top: calc(var(--kopf-hoehe) + 10px);
+}
+[data-kategorien="leiste"] .reiter button {
+  flex: 1 1 0; justify-content: center; border: 0; border-radius: 0; padding: 13px 10px;
+  background: none; font-size: 11.5px; letter-spacing: .12em;
+}
+[data-kategorien="leiste"] .reiter button::before { display: none; }
+[data-kategorien="leiste"] .reiter button + button { box-shadow: inset 1px 0 0 var(--linie); }
+[data-kategorien="leiste"] .reiter button:hover { background: var(--karte); }
+[data-kategorien="leiste"] .reiter button[aria-selected="true"] { background: var(--dunkel); color: var(--auf-dunkel); box-shadow: none; }
+[data-kategorien="leiste"] .reiter button[aria-selected="true"] + button { box-shadow: none; }
+
+/* Text: Kategorien in der Überschrift-Schrift mit Schrägstrichen, die gewählte dunkel und kursiv */
+[data-kategorien="text"] #preise .reiter { gap: 0; padding-bottom: 14px; border-bottom: 1px solid var(--linie-stark); }
+[data-kategorien="text"] .reiter button {
+  border: 0; border-radius: 0; background: none; padding: 4px 0; color: var(--leise);
+  font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-size: calc(20px * var(--ts)); letter-spacing: 0; text-transform: none;
+}
+[data-kategorien="text"] .reiter button::before { display: none; }
+[data-kategorien="text"] .reiter button:not(:last-child)::after { content: "/"; margin: 0 16px; color: var(--linie-stark); font-style: normal; }
+[data-kategorien="text"] .reiter button:hover { color: var(--text); background: none; }
+[data-kategorien="text"] .reiter button[aria-selected="true"] { background: none; color: var(--text); font-style: italic; }
+
+/* Kurz: Knöpfe wie bisher, aber mit kurzen Namen (Needling, Waxing, PMU), damit sie nebeneinander passen */
+[data-kategorien="kurz"] .reiter .lang { display: none; }
+[data-kategorien="kurz"] .reiter .kurz { display: inline; }
+[data-kategorien="kurz"] #preise .reiter { gap: 6px; }
+[data-kategorien="kurz"] .reiter button { padding-inline: 15px; }
+
+/* ---------- Über uns ---------- */
+
+/* Editorial-Collage auf Espresso: Bilder versetzt in einem 12er-Raster, alle mit Filmkorn */
+.ueber-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: clamp(24px, 3vw, 40px); }
+.ueber-kopf .label { margin: 0; }
+.ueber-ort { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--akzent-hell); }
+.collage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(0, auto); gap: clamp(12px, 1.6vw, 24px); position: relative; }
+.k { position: relative; margin: 0; overflow: hidden; isolation: isolate; border-radius: var(--rund-flaeche); background: color-mix(in srgb, var(--auf-dunkel) 10%, transparent); }
+.k img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s cubic-bezier(.2, .75, .15, 1); }
+.k:hover img { transform: scale(1.04); }
+.k::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--korn); opacity: .5; mix-blend-mode: overlay; }
+.k1 { grid-column: 1 / 8; grid-row: 1 / 3; aspect-ratio: 4 / 3.4; }
+.k1 img { object-position: 50% 30%; filter: grayscale(1) contrast(1.05); }
+.k1::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent 55%, color-mix(in srgb, var(--dunkel) 62%, transparent)); }
+.k2 { grid-column: 8 / 11; grid-row: 1; aspect-ratio: 1; margin-top: clamp(40px, 6vw, 96px); }
+.k2 img { object-position: 50% 25%; }
+.k3 { grid-column: 11 / 13; grid-row: 1; aspect-ratio: 3 / 4; align-self: start; }
+.k4 { grid-column: 9 / 12; grid-row: 2; aspect-ratio: 1; align-self: end; }
+.collage-name {
+  grid-column: 1 / 9; grid-row: 2; align-self: end; z-index: 2; margin: 0 0 clamp(18px, 2.4vw, 36px) clamp(18px, 2.4vw, 36px);
+  color: var(--weiss); font-size: calc(clamp(56px, 8.5vw, 150px) * var(--ts)); line-height: .86; letter-spacing: -.02em;
+  text-shadow: 0 4px 40px rgb(0 0 0 / .25); pointer-events: none;
+}
+.collage-name em { color: var(--weiss); }
+.collage-zitat {
+  grid-column: 12 / 13; grid-row: 2; align-self: end; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--schrift-titel); font-style: italic; font-size: calc(clamp(22px, 2vw, 32px) * var(--ts)); color: var(--akzent-hell);
+}
+.ueber-text {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 110px);
+  margin-top: clamp(48px, 6vw, 88px); padding-top: 32px; border-top: 1px solid color-mix(in srgb, var(--auf-dunkel) 25%, transparent);
+}
+.ueber-text h3 { font-size: calc(clamp(28px, 2.6vw, 38px) * var(--ts)); margin-bottom: 12px; }
+.ueber-text p { margin: 0; font-size: 16px; line-height: 1.6; opacity: .9; }
+.ueber-nr { font-family: var(--schrift-titel); font-style: italic; font-size: 18px !important; color: var(--akzent-hell); margin-bottom: 10px !important; }
+.ueber-zitat { margin-top: 20px !important; font-family: var(--schrift-titel); font-style: italic; font-size: calc(22px * var(--ts)) !important; line-height: 1.3 !important; color: var(--akzent-hell); opacity: 1 !important; }
+
+/* ---------- Studio & Rundgang ---------- */
+
+/* links eine Infobox wie im Magazin, rechts zwei Fotos übereinander geschoben (beide mit Korn) */
+.studio { padding-bottom: 0; }   /* der Rundgang-Streifen schließt direkt an den dunklen Fußbereich an */
+.studio-raster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
+.studio-text h2 { margin-bottom: 24px; font-size: calc(clamp(44px, 5.6vw, 88px) * var(--ts)); line-height: .95; }
+.studio-satz { margin: 0; max-width: 30em; font-size: 18px; line-height: 1.6; }
+.studio-fakten { margin: clamp(32px, 4vw, 48px) 0 0; }
+.studio-fakten div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--linie-stark); }
+.studio-fakten div:last-child { border-bottom: 1px solid var(--linie-stark); }
+.studio-fakten dt { padding-top: 5px; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--akzent); }
+.studio-fakten dd { margin: 0; font-size: 17px; line-height: 1.65; }
+.studio-fakten a { color: inherit; text-decoration: none; }
+.studio-fakten a:hover { color: var(--akzent); }
+.studio-fakten .weg { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--akzent); }
+.studio-bilder { position: relative; padding: 0 0 clamp(70px, 9vw, 140px) clamp(40px, 8vw, 130px); }
+.s-bild { position: relative; margin: 0; overflow: hidden; isolation: isolate; border-radius: var(--rund-flaeche); }
+.s-bild img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s cubic-bezier(.2, .75, .15, 1); }
+.s-bild:hover img { transform: scale(1.04); }
+.s-bild::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--korn); opacity: .45; mix-blend-mode: overlay; }
+.s-gross { aspect-ratio: 4 / 3.2; }
+.s-gross img { object-position: 60% 50%; }
+.s-gross figcaption { top: 14px; bottom: auto; left: auto; right: 16px; }   /* unten liegt das kleine Bild drüber */
+.s-klein {
+  position: absolute; left: 0; bottom: 0; width: 42%; aspect-ratio: 4 / 5;
+  box-shadow: 0 0 0 clamp(6px, .8vw, 12px) var(--grund);   /* schmaler Rand in Seitenfarbe, wie ausgeschnitten */
+}
+.s-klein img { object-position: 30% 50%; }
+.s-bild figcaption {
+  position: absolute; left: 16px; bottom: 14px; z-index: 2; display: flex; gap: 10px; align-items: baseline; color: var(--weiss);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 14px rgb(0 0 0 / .55);
+}
+.s-bild figcaption span { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: 18px; letter-spacing: 0; }
+
+/* Rundgang: randloses Foto der Behandlungsliege, abgedunkelt, mit Korn; in der Mitte ein runder Knopf mit drehender Schrift */
+.rundgang {
+  position: relative; margin-top: clamp(72px, 9vw, 140px); height: clamp(440px, 72vh, 760px); overflow: hidden; isolation: isolate;
+  display: grid; place-items: center; text-align: center; color: var(--weiss); background: var(--dunkel);
+}
+.rundgang > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.rundgang::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(60% 70% at 50% 50%, color-mix(in srgb, var(--dunkel) 58%, transparent), color-mix(in srgb, var(--dunkel) 80%, transparent));
+}
+.rundgang::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: var(--korn); opacity: .5; mix-blend-mode: overlay; }
+.rundgang-start { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 3vw, 36px); padding: 24px; }
+.rundgang-start h3 { margin: 0; color: var(--weiss); font-size: calc(clamp(40px, 5.4vw, 84px) * var(--ts)); line-height: .95; text-shadow: 0 2px 40px rgb(0 0 0 / .25); }
+.rundgang-start h3 em { color: var(--weiss); }
+.rundgang-start p { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.rundgang-knopf {
+  position: relative; display: grid; place-items: center; width: clamp(150px, 14vw, 190px); aspect-ratio: 1; padding: 0;
+  border: 1px solid rgb(255 255 255 / .5); border-radius: 50%; cursor: pointer; color: var(--weiss);
+  background: rgb(255 255 255 / .08); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background .4s ease, transform .4s ease;
+}
+.rundgang-knopf:hover, .rundgang-knopf:focus-visible { background: rgb(255 255 255 / .2); transform: scale(1.05); }
+.rundgang-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bewegung .rundgang-ring { animation: drehen 26s linear infinite; }
+.rundgang-ring text { font-family: var(--schrift-text); font-size: 10px; font-weight: 600; letter-spacing: .1em; fill: currentColor; }
+.rundgang-mitte { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: clamp(34px, 3.2vw, 46px); line-height: 1; }
+@keyframes drehen { to { transform: rotate(360deg); } }
+
+/* ---------- Schnell-Knopf unten rechts (js/seite.js): runder Ring-Knopf wie beim Rundgang + kleine Karte ---------- */
+.schnell {
+  position: fixed; right: clamp(14px, 2.2vw, 28px); bottom: clamp(14px, 2.2vw, 28px); z-index: 15;
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .6s;
+}
+.schnell.da:not(.weg) { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.schnell-knopf { position: relative; display: block; color: var(--weiss); text-decoration: none; }
+.schnell-karte, .schnell-rund {
+  background: color-mix(in srgb, var(--dunkel) 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgb(46 33 28 / .2);
+}
+.schnell-karte {   /* am Desktop erst beim Darüberfahren (oder Tastatur-Fokus), links neben dem Kreis */
+  position: absolute; right: calc(100% + 10px); top: 50%;
+  display: flex; flex-direction: column; gap: 6px; padding: 13px 18px 12px;
+  border: 1px solid rgb(255 255 255 / .16); border-radius: var(--rund-knopf);
+  opacity: 0; visibility: hidden; transform: translate(10px, -50%);
+  transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
+}
+.schnell-karte::after { content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: 12px; }   /* Brücke zum Kreis, damit die Karte beim Hinüberfahren nicht verschwindet */
+.schnell:hover .schnell-karte, .schnell-knopf:focus-visible .schnell-karte { opacity: 1; visibility: visible; transform: translate(0, -50%); transition-delay: 0s; }
+.schnell-status { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--akzent-hell); white-space: nowrap; }
+.schnell-status i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #A9C4A1; }   /* zartes Grün = geöffnet */
+[data-zustand="zu"] .schnell-status i { background: var(--akzent-hell); opacity: .7; }
+.bewegung .schnell:not([data-zustand="zu"]) .schnell-status i { animation: puls 2.6s ease-out infinite; }
+@keyframes puls { 0% { box-shadow: 0 0 0 0 rgb(169 196 161 / .6); } 70%, 100% { box-shadow: 0 0 0 8px rgb(169 196 161 / 0); } }
+.schnell-haupt { font-size: 16px; letter-spacing: .02em; white-space: nowrap; }
+.schnell-rund {
+  position: relative; flex: none; display: grid; place-items: center; width: 92px; aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / .45); border-radius: 50%; transition: transform .4s ease;
+}
+a.schnell-knopf:hover .schnell-rund, a.schnell-knopf:focus-visible .schnell-rund { transform: scale(1.06); }
+/* Ab und zu ein kleiner Stupser, damit man den Knopf bemerkt (alle 10 Sekunden, erstes Mal 2 Sekunden nach dem
+   Erscheinen): kurz hüpfen, eine feine Welle nach außen, bei „geöffnet“ klingelt das Telefon-Zeichen.
+   Läuft nur, wenn Bewegung erlaubt ist; beim Darüberfahren hält er still. Eigene Eigenschaften (scale, rotate),
+   damit sich das nicht mit dem Vergrößern beim Darüberfahren (transform) in die Quere kommt. */
+.schnell-rund::after {
+  content: ""; position: absolute; inset: -1px; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid color-mix(in srgb, var(--akzent) 70%, transparent); opacity: 0;
+}
+.bewegung .schnell.da:not(.weg) .schnell-rund { animation: anstupsen 10s ease-in-out 2s infinite; }
+.bewegung .schnell.da:not(.weg) .schnell-rund::after { animation: welle 10s ease-out 2s infinite; }
+.bewegung .schnell.da:not(.weg)[data-zustand="offen"] .schnell-mitte { animation: klingeln 10s ease-in-out 2s infinite; }
+.schnell:hover .schnell-rund, .schnell:hover .schnell-rund::after, .schnell:hover .schnell-mitte { animation: none !important; }
+@keyframes anstupsen { 0%, 12%, 100% { scale: 1; } 3% { scale: 1.1; } 6% { scale: .96; } 9% { scale: 1.03; } }
+@keyframes welle { 0% { opacity: .7; transform: scale(1); } 15%, 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes klingeln { 0%, 12%, 100% { rotate: 0deg; } 2% { rotate: -16deg; } 4% { rotate: 14deg; } 6% { rotate: -12deg; } 8% { rotate: 9deg; } 10% { rotate: -4deg; } }
+a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underline-offset: 3px; }
+.schnell-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bewegung .schnell-ring { animation: drehen 26s linear infinite; }
+.schnell-ring text { font-family: var(--schrift-text); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; fill: currentColor; }
+.schnell-mitte { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.schnell-zu {
+  position: absolute; top: -10px; right: -6px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  border: 1px solid var(--linie-stark); border-radius: 50%; background: var(--grund); color: var(--text);
+  font: 16px/1 var(--schrift-text); cursor: pointer; box-shadow: 0 4px 12px rgb(46 33 28 / .15);
+}
+.schnell-zu:hover { background: var(--weiss); }
+@media (hover: none), (max-width: 760px) {   /* Handy und Tablet: nur der runde Knopf */
+  .schnell-rund { width: 76px; }
+  .schnell-karte { display: none; }
+}
+.rundgang iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; }
+
+
+/* ---------- Fußzeile ---------- */
+
+/* Fußbereich (Editorial): Leas Hautfoto mit Espresso abgedunkelt, helle Schrift. Oben die Hauttextur hinter dem Text,
+   darunter nahtlos der Streifen mit dem eingeprägten „Innskin“ – bei etwa 4/5 der Buchstabenhöhe endet die Seite. */
+.fuss {
+  position: relative; isolation: isolate; overflow: hidden;
+  color: var(--auf-dunkel); font-size: 20px; background: var(--dunkel);
+  container-type: inline-size; --praegung-hoehe: calc(100cqw * 285 / 1368);   /* Höhe des Präge-Streifens = Breite × Seitenverhältnis */
+  --haut-hoehe: calc(100cqw * 820 / 1368);   /* Höhe des oberen Hautfotos bei voller Breite */
+  --fuss-ton: #4A362C;   /* Espresso, leicht zum warmen Braun des Hautfotos gemischt */
+}
+.fuss::after {   /* feines Filmkorn über allem */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image: var(--korn); opacity: .6; mix-blend-mode: overlay;
+}
+.fuss > .innen { position: relative; z-index: 2; padding-top: clamp(80px, 9vw, 140px); width: calc(100% - 2 * clamp(16px, 2.6vw, 40px)); }   /* volle Breite, nur schmaler Rand */
+.fuss::before {   /* oberer Teil des Fotos: Hauttextur, unten bündig mit dem Präge-Streifen */
+  content: ""; position: absolute; inset: 0; z-index: 0; bottom: var(--praegung-hoehe);
+  background:
+    linear-gradient(180deg, var(--fuss-ton) 0%, var(--fuss-ton) 20%, color-mix(in srgb, var(--fuss-ton) 92%, transparent) 32%, color-mix(in srgb, var(--fuss-ton) 82%, transparent) 44%, color-mix(in srgb, var(--fuss-ton) 70%, transparent) 56%, color-mix(in srgb, var(--fuss-ton) 60%, transparent) 68%, color-mix(in srgb, var(--fuss-ton) 52%, transparent) 80%, color-mix(in srgb, var(--fuss-ton) 47%, transparent) 90%, color-mix(in srgb, var(--fuss-ton) 45%, transparent) 100%),   /* oben ruhiger Verlauf im Ton des Fotos, damit der Text gut lesbar ist */
+    linear-gradient(180deg, color-mix(in srgb, var(--dunkel) 86%, transparent) 0%, color-mix(in srgb, var(--dunkel) 76%, transparent) 70%, color-mix(in srgb, var(--dunkel) 58%, transparent) 100%),
+    url("../bilder/fuss-haut-oben.jpg") center bottom / cover no-repeat;
+}
+.fuss-praegung {   /* gleich stark abgedunkelt wie die Unterkante darüber, damit keine Kante entsteht */
+  position: relative; z-index: 0; aspect-ratio: 1368 / 285;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--fuss-ton) 45%, transparent) 0%, color-mix(in srgb, var(--fuss-ton) 30%, transparent) 20%, color-mix(in srgb, var(--fuss-ton) 14%, transparent) 42%, color-mix(in srgb, var(--fuss-ton) 4%, transparent) 62%, transparent 80%),   /* Verlauf von oben läuft hier weich aus */
+    linear-gradient(color-mix(in srgb, var(--dunkel) 58%, transparent), color-mix(in srgb, var(--dunkel) 52%, transparent)),
+    url("../bilder/fuss-haut-praegung.jpg?v=1795778706") center / 100% 100% no-repeat;
+}
+.fuss-spalten {
+  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1.6fr; gap: 40px;   /* Kontakt etwas breiter für die Adresse */
+  padding: 0 0 56px;
+}
+.fuss h4 { margin: 0 0 18px; font-size: 14px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--akzent-hell); }
+.fuss ul { list-style: none; margin: 0; padding: 0; line-height: 1.7; }
+.fuss li + li { margin-top: 6px; }
+.fuss a { text-decoration: none; }
+.fuss a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fuss-zeile {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 22px 0 8px;
+  border-top: 1px solid color-mix(in srgb, var(--auf-dunkel) 28%, transparent);
+  font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+}
+
+/* ================= UNTERSEITEN (gesicht, haut, koerper, beauty, maenner – erzeugt mit werkzeug/unterseiten.py) ================= */
+/* Kopf: dunkel, links groß der Bereich wie im Behandlungs-Feld der Startseite, rechts das hohe Foto mit Korn */
+.u-kopf { padding: calc(var(--kopf-hoehe) + clamp(28px, 4vw, 64px)) 0 clamp(56px, 7vw, 110px); }
+.u-kopf-raster { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: end; }
+.u-zurueck { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; text-decoration: none; color: var(--akzent-hell); }
+.u-zurueck:hover { color: var(--auf-dunkel); }
+.u-zurueck.dunkel { color: var(--akzent); }
+.u-zurueck.dunkel:hover { color: var(--text); }
+.u-kopf-text .u-zurueck { margin-bottom: clamp(48px, 8vw, 140px); }
+.u-nr { margin: 0 0 6px; font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: clamp(30px, 3.2vw, 48px); line-height: 1; color: var(--akzent-hell); }
+.u-titel { margin: 0; color: var(--weiss); }
+.u-wort { display: block; font-size: calc(clamp(76px, 11.5vw, 200px) * var(--ts)); line-height: .84; letter-spacing: -.02em; }
+.u-zusatz { display: block; margin-top: clamp(16px, 2vw, 26px); font-family: var(--schrift-text); font-size: 12px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+.u-intro { margin: clamp(28px, 3vw, 40px) 0 0; max-width: 34em; font-size: 18px; line-height: 1.6; opacity: .9; }
+.u-inhalt { list-style: none; margin: clamp(32px, 4vw, 52px) 0 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--auf-dunkel) 25%, transparent); }
+.u-inhalt a {
+  display: flex; align-items: baseline; gap: 18px; padding: 15px 0; text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--auf-dunkel) 25%, transparent);
+  font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+}
+.u-inhalt a span { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--akzent-hell); }
+.u-inhalt a i { margin-left: auto; font-style: normal; transition: transform .3s; }
+.u-inhalt a:hover i { transform: translateY(3px); }
+.u-kopf-bild, .u-bild { position: relative; margin: 0; overflow: hidden; isolation: isolate; border-radius: var(--rund-flaeche); background: color-mix(in srgb, var(--leise) 15%, transparent); }
+.u-kopf-bild { aspect-ratio: 4 / 5; max-height: calc(100vh - var(--kopf-hoehe) - 72px); }
+.u-kopf-bild img, .u-bild img, .u-karte img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.u-kopf-bild::after, .u-bild::after, .u-karte::after {   /* Filmkorn wie überall auf der Seite */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image: var(--korn); opacity: .45; mix-blend-mode: overlay;
+}
+
+/* Je Behandlung ein Abschnitt: hohes Foto (bleibt beim Scrollen stehen), daneben Text, Ablauf und Preise; Seiten im Wechsel */
+.u-teil { padding: clamp(72px, 9vw, 150px) 0; }
+.u-teil + .u-teil { border-top: 1px solid var(--linie); }
+.u-raster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 120px); align-items: start; }
+.bild-rechts .u-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.bild-rechts .u-bild { order: 2; }
+.u-bild { position: sticky; top: calc(var(--kopf-hoehe) + 32px); aspect-ratio: 4 / 5; }
+.u-teil-nr { margin: 0 0 16px; font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: 28px; line-height: 1; color: var(--akzent); }
+.u-teil-nr span { font-size: 18px; color: var(--leise); }
+.u-text h2 { font-size: calc(clamp(44px, 5.6vw, 88px) * var(--ts)); line-height: .95; margin-bottom: clamp(24px, 3vw, 36px); }
+.u-beschreibung p { margin: 0 0 16px; max-width: 38em; font-size: 18px; line-height: 1.65; }
+.u-mehr { color: var(--akzent); white-space: nowrap; }
+.u-schritte { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px 28px; }
+.u-schritte li { padding-top: 18px; border-top: 1px solid var(--linie-stark); font-size: 15px; line-height: 1.55; color: var(--leise); }
+.u-schritte b { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text); }
+.u-schritt-nr { display: block; margin-bottom: 10px; font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: 26px; line-height: 1; color: var(--akzent); }
+.u-preise { margin: clamp(40px, 5vw, 64px) 0 clamp(32px, 4vw, 48px); }
+.u-preise .label span { margin-left: 4px; color: var(--leise); }
+.preisgruppen.eine { grid-template-columns: 1fr; }
+.u-ausserdem { margin: 0 auto; padding-bottom: clamp(56px, 7vw, 100px); font-size: 16px; color: var(--leise); }
+
+/* Die anderen vier Bereiche als Karten, wie die Felder auf der Startseite */
+.u-weiter { background: var(--zwei); }
+.u-weiter .kopfzeile { align-items: baseline; }
+.u-weiter h2 { margin: 0; }
+.u-karten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
+.u-karte {
+  position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; isolation: isolate; container-type: inline-size;
+  color: var(--weiss); text-decoration: none; border-radius: var(--rund-flaeche);
+}
+.u-karte img { position: absolute; inset: 0; z-index: -2; transition: transform 1.6s cubic-bezier(.2, .75, .15, 1), filter .8s ease; }
+.u-karte::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, color-mix(in srgb, var(--dunkel) 82%, transparent), color-mix(in srgb, var(--dunkel) 0%, transparent) 62%); }
+.u-karte:hover img, .u-karte:focus-visible img { transform: scale(1.04); filter: brightness(1.1); }
+.u-karte-text { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 9cqw 8cqw; }
+.u-karte .l-nr { margin-bottom: 8px; font-size: clamp(22px, 9cqw, 34px); }
+.u-karte .l-wort { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); }
+
+@media (max-width: 1000px) {
+  .u-kopf-raster { grid-template-columns: 1fr; }
+  .u-kopf-bild { order: -1; aspect-ratio: 16 / 11; max-height: none; }
+  .u-kopf-text .u-zurueck { margin-bottom: 36px; }
+  .u-raster, .bild-rechts .u-raster { grid-template-columns: 1fr; }
+  .bild-rechts .u-bild { order: 0; }
+  .u-bild { position: relative; top: auto; aspect-ratio: 16 / 10; }
+  .u-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .u-wort { font-size: calc(78px * var(--ts)); }
+  .u-intro, .u-beschreibung p { font-size: 16.5px; }
+  .u-schritte { grid-template-columns: 1fr 1fr; }
+}
+
+/* ================= IMPRESSUM & DATENSCHUTZ (erzeugt mit werkzeug/unterseiten.py) ================= */
+.recht { padding-top: calc(var(--kopf-hoehe) + clamp(40px, 6vw, 96px)); }
+.recht-raster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 120px); align-items: start; }
+.recht-kopf { position: sticky; top: calc(var(--kopf-hoehe) + 32px); }
+.recht-kopf .u-zurueck { display: block; width: fit-content; margin-bottom: clamp(20px, 2.4vw, 32px); }
+.recht-kopf h1 { margin: 0 0 clamp(24px, 3vw, 40px); font-size: calc(clamp(48px, 6.6vw, 108px) * var(--ts)); line-height: .9; letter-spacing: -.02em; }
+.recht-kopf .recht-wechsel { margin-bottom: 0; }
+.recht-hinweis { margin: 0 0 32px; max-width: 40em; font-size: 15px; line-height: 1.6; color: var(--leise); }
+.recht-text h2 { margin: clamp(48px, 5vw, 72px) 0 18px; font-size: calc(clamp(30px, 3vw, 42px) * var(--ts)); }
+.recht-text p { max-width: 40em; font-size: 17px; line-height: 1.65; }
+.recht-text p a { color: var(--akzent); }
+.recht-punkte { list-style: none; margin: 0; padding: 0; max-width: 40em; }
+.recht-punkte li { position: relative; padding: 12px 0 12px 28px; border-top: 1px solid var(--linie-stark); font-size: 17px; line-height: 1.6; }
+.recht-punkte li:last-child { border-bottom: 1px solid var(--linie-stark); }
+.recht-punkte li::before { content: ""; position: absolute; left: 4px; top: 23px; width: 7px; height: 7px; border-radius: 50%; background: var(--akzent); }
+.recht-punkte b { font-weight: 600; }
+.recht-stand { margin-top: clamp(48px, 5vw, 72px); font-size: 13px !important; color: var(--leise); }
+.recht-liste { margin: 0; }
+.recht-liste div { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--linie-stark); }
+.recht-liste div:last-child { border-bottom: 1px solid var(--linie-stark); }
+.recht-liste dt { padding-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--akzent); }
+.recht-liste dd { margin: 0; font-size: 17px; line-height: 1.6; }
+.recht-liste a { color: inherit; text-decoration: none; }
+.recht-liste a:hover { color: var(--akzent); }
+@media (max-width: 1000px) {
+  .recht-raster { grid-template-columns: 1fr; }
+  .recht-kopf { position: static; }
+}
+@media (max-width: 760px) {
+  .recht-liste div { grid-template-columns: 1fr; gap: 4px; }
+  .recht-liste dd, .recht-text p { font-size: 16px; }
+}
+
+/* ================= FOTOS ================= */
+/* gemischt: große Fotos und Team schwarz-weiß, der Rest in Farbe */
+[data-fotos="sw"] main img, [data-fotos="sw"] .hero-personen { filter: grayscale(1) contrast(1.05); }
+[data-fotos="sw"] .rundgang { filter: grayscale(1); }
+[data-fotos="sw"] .rundgang iframe { filter: none; }
+[data-fotos="farbe"] img { filter: none; }
+
+/* Sprungziele nicht unter der festen Kopfzeile verstecken */
+section[id] { scroll-margin-top: var(--kopf-hoehe); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1000px) {
+  /* Fußbereich: Hautfoto wie am Desktop in voller Breite (nicht vergrößert), damit es nahtlos in den
+     Präge-Streifen übergeht. Darüber, wo das Foto nicht hinreicht, weich ins Espresso auslaufen. */
+  .fuss > .innen { padding-bottom: 40px; }
+  .fuss-spalten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }   /* Tablet: drei Spalten, sonst ragt Kontakt rechts hinaus */
+  .fuss-spalten > :last-child { grid-column: span 2; }
+  .fuss::before {
+    background:
+      linear-gradient(180deg, var(--fuss-ton) 0%, var(--fuss-ton) 20%, color-mix(in srgb, var(--fuss-ton) 92%, transparent) 32%, color-mix(in srgb, var(--fuss-ton) 82%, transparent) 44%, color-mix(in srgb, var(--fuss-ton) 70%, transparent) 56%, color-mix(in srgb, var(--fuss-ton) 60%, transparent) 68%, color-mix(in srgb, var(--fuss-ton) 52%, transparent) 80%, color-mix(in srgb, var(--fuss-ton) 47%, transparent) 90%, color-mix(in srgb, var(--fuss-ton) 45%, transparent) 100%),
+      linear-gradient(to top, transparent calc(var(--haut-hoehe) * .45), var(--fuss-ton) var(--haut-hoehe)),
+      linear-gradient(180deg, color-mix(in srgb, var(--dunkel) 86%, transparent) 0%, color-mix(in srgb, var(--dunkel) 76%, transparent) 70%, color-mix(in srgb, var(--dunkel) 58%, transparent) 100%),
+      url("../bilder/fuss-haut-oben.jpg") center bottom / 100% auto no-repeat,
+      var(--fuss-ton);
+  }
+  .leistungen { --sichtbar: 2; }
+  .leistungen-spur { height: auto; }
+  .leistung { aspect-ratio: 4 / 5; }
+  /* Kopfzeile ab Tablet: Logo links, Kontakt + Termin + Menü rechts; Menü klappt darunter auf
+     (die vier Menüpunkte passen hier nicht mehr in eine Zeile – „Über uns“ brach um) */
+  .menue { display: none; }
+  .kopf .innen { grid-template-columns: 1fr auto; }
+  .kopf-logo { justify-self: start; }
+  .menue-knopf { display: inline-flex; }
+  .kopf.offen .menue {
+    display: flex; flex-direction: column; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--grund); padding: 4px var(--rand) 18px; border-bottom: 1px solid var(--linie);
+  }
+  .kopf.offen .menue a { padding: 15px 0; border-bottom: 1px solid var(--linie); font-size: 13px; }
+  .studio-raster { grid-template-columns: 1fr; }
+  .studio-bilder { padding-left: clamp(40px, 12vw, 120px); }
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 760px) {
+  .fuss { font-size: 18px; }
+  .fuss h4 { font-size: 12.5px; letter-spacing: .18em; }
+  [data-einleitung="editorial"] .ev-editorial, [data-einleitung="foto"] .ev-foto { grid-template-columns: 1fr; }
+  /* Behandlungen untereinander; ohne Darüberfahren am Handy zeigen alle vier ihr Bild */
+  .leistungen { --sichtbar: 1; }
+  .karussell-pfeil { width: 40px; height: 40px; }
+  .leistung { aspect-ratio: 4 / 5; }   /* hoch genug, dass die Schrift unter den Gesichtern bleibt */
+  .l-wort { font-size: calc(54px * var(--ts)); }
+  .ev-editorial .label { margin: 0; }
+  /* Kopfzeile am Handy: zusätzlich „Kontakt“ ausblenden, Knopf kleiner (Menü-Knopf ab Tablet, siehe oben) */
+  .kopf-rechts a.text { display: none; }
+  .innen { width: calc(100% - 2 * var(--rand)); }   /* am Handy etwas mehr Rand zum Lesen */
+  .kopf .innen { gap: 12px; }
+  .kopf-rechts { gap: 14px; }
+  .kopf-rechts .knopf { padding: 10px 14px; font-size: 10px; letter-spacing: .16em; }
+
+  /* Kopfbereich: Logo, Unterzeile rechts, darunter groß die Frau; Slogan + Termin unter dem Bild */
+  .hero-meta .mitte { display: none; }
+  .hero { padding-bottom: 0; }
+  .hero-buehne { height: calc(var(--W) * 1.21); overflow: hidden; }
+  .hero-logo { top: calc(var(--W) * .03); }
+  .hero-unterzeile { top: calc(var(--W) * .211); font-size: 10.5px; letter-spacing: .14em; }
+  .hero-personen { width: calc(var(--W) * 1.7); height: calc(var(--W) * .957); left: calc(var(--W) * -.35); }
+  .hero-zeile { display: none; }
+
+  /* Preis-Reiter als waagrechte Wischleiste statt vieler Zeilen */
+  .reiter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--rand)) 36px; padding: 2px var(--rand); scroll-snap-type: x proximity; scroll-padding-inline: var(--rand); }
+  .reiter::-webkit-scrollbar { display: none; }
+  .reiter button { scroll-snap-align: start; }
+  /* Preis-Kategorien am Handy: 3 × 3 Raster mit kurzen Namen statt Wischleiste, nicht mitlaufend */
+  #preise .reiter, [data-kategorien] #preise .reiter {
+    position: static; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; overflow: visible;
+    margin: 0 0 24px; padding: 0; border: 1px solid var(--linie-stark); border-radius: 0; background: none;
+  }
+  #preise .reiter .lang { display: none; }
+  #preise .reiter .kurz { display: inline; }
+  #preise .reiter button, [data-kategorien] #preise .reiter button {
+    justify-content: center; border: 0; border-radius: 0; padding: 14px 4px; background: none; box-shadow: none;
+    font-family: var(--schrift-text); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: var(--text);
+  }
+  #preise .reiter button:not(:nth-child(3n)) { border-right: 1px solid var(--linie); }
+  #preise .reiter button:nth-child(-n+6) { border-bottom: 1px solid var(--linie); }
+  #preise .reiter button::before, #preise .reiter button::after { display: none; }
+  #preise .reiter button[aria-selected="true"] { background: var(--dunkel); color: var(--auf-dunkel); }
+  .preisblatt-intro, .preisgruppen { grid-template-columns: 1fr; }
+  /* Über uns am Handy: großes Foto mit Name, darunter zwei Bilder nebeneinander, dann Texte */
+  .collage { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .k1 { grid-column: 1 / 7; grid-row: 1; aspect-ratio: 4 / 4.4; }
+  .collage-name { grid-column: 1 / 7; grid-row: 1; font-size: calc(56px * var(--ts)); }
+  .k2 { grid-column: 1 / 4; grid-row: 2; margin-top: 0; }
+  .k3 { grid-column: 4 / 7; grid-row: 2; aspect-ratio: 1; }
+  .k4, .collage-zitat { display: none; }
+  .ueber-text { grid-template-columns: 1fr; }
+  .ueber-ort { display: none; }
+  .preisbild { height: 110px; margin-bottom: 28px; }
+
+  .studio-bilder { padding: 0 0 110px 24px; }
+  .s-klein { width: 44%; left: 0; }
+  .rundgang-start h3 { font-size: calc(34px * var(--ts)); }
+  .studio-fakten div { grid-template-columns: 110px 1fr; }
+  .studio-fakten dd { font-size: 16px; }
+  .rundgang { height: auto; aspect-ratio: 4 / 5; }
+  .fuss-spalten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  .fuss-spalten > :last-child { grid-column: 1 / -1; }   /* Kontakt über beide Spalten, damit die Adresse nicht bricht */
+}

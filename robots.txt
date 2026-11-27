@@ -1,0 +1,3 @@
+# Vorschau – bitte nicht aufnehmen
+User-agent: *
+Disallow: /
