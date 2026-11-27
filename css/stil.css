@@ -952,6 +952,19 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
 @media (max-width: 760px) {
   .fuss { font-size: 18px; }
   .fuss h4 { font-size: 12.5px; letter-spacing: .18em; }
+  .fuss::before {   /* Handy: Verlauf endet früher, damit unten mehr vom Hautfoto bleibt */
+    background:
+      linear-gradient(180deg, var(--fuss-ton) 0%, var(--fuss-ton) 40%, color-mix(in srgb, var(--fuss-ton) 70%, transparent) 55%, color-mix(in srgb, var(--fuss-ton) 35%, transparent) 68%, color-mix(in srgb, var(--fuss-ton) 15%, transparent) 80%, transparent 90%),
+      linear-gradient(to top, transparent calc(var(--haut-hoehe) * .7), var(--fuss-ton) var(--haut-hoehe)),
+      linear-gradient(180deg, color-mix(in srgb, var(--dunkel) 86%, transparent) 0%, color-mix(in srgb, var(--dunkel) 76%, transparent) 70%, color-mix(in srgb, var(--dunkel) 58%, transparent) 100%),
+      url("../bilder/fuss-haut-oben.jpg") center bottom / 100% auto no-repeat,
+      var(--fuss-ton);
+  }
+  .fuss-praegung {   /* Handy: oben nicht mehr abdunkeln, da der Verlauf darüber schon ausgelaufen ist */
+    background:
+      linear-gradient(color-mix(in srgb, var(--dunkel) 58%, transparent), color-mix(in srgb, var(--dunkel) 52%, transparent)),
+      url("../bilder/fuss-haut-praegung.jpg?v=1795778706") center / 100% 100% no-repeat;
+  }
   [data-einleitung="editorial"] .ev-editorial, [data-einleitung="foto"] .ev-foto { grid-template-columns: 1fr; }
   /* Behandlungen untereinander; ohne Darüberfahren am Handy zeigen alle vier ihr Bild */
   .leistungen { --sichtbar: 1; }
