@@ -143,7 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
         beobachter.unobserve(e.target);
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    einblendbar().forEach((el) => beobachter.observe(el));
+    einblendbar().forEach((el) => {
+      // was beim Laden schon (auch nur teilweise) im Bild ist, gleich einblenden – nicht erst beim Scrollen
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('sichtbar');
+      else beobachter.observe(el);
+    });
   } else {
     einblendbar().forEach((el) => el.classList.add('sichtbar'));
   }
@@ -200,12 +205,12 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Behandlungen als Karussell: rückt alle paar Sekunden um ein Feld weiter (endlos), Pfeile und Wischen
-  // zum Navigieren. Hält an, solange man darüber ist, der Abschnitt nicht zu sehen ist oder der Tab im Hintergrund.
+  // zum Navigieren. Hält an, solange man darüber ist oder der Tab im Hintergrund.
   // Bei „Bewegung reduzieren“ läuft es nicht von selbst und springt ohne Gleiten.
   const karussell = document.querySelector('.leistungen');
   const spur = karussell && karussell.querySelector('.leistungen-spur');
   if (spur) {
-    const DAUER = 900, TAKT = 4500;
+    const DAUER = 900, TAKT = 3000;
     const gleiten = `transform ${DAUER}ms cubic-bezier(.65, 0, .35, 1)`;
     let beschaeftigt = false;
     const feldBreite = () => spur.firstElementChild.getBoundingClientRect().width;
@@ -237,14 +242,13 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => { beschaeftigt = false; }, DAUER);
     };
 
-    let uhr = null, imBild = false, darueber = false, tastatur = false;
+    // läuft ab dem Laden der Seite (nicht erst, wenn man hinscrollt)
+    let uhr = null, darueber = false, tastatur = false;
     const planen = () => {
       clearInterval(uhr); uhr = null;
-      if (bewegung && imBild && !darueber && !tastatur && !document.hidden) uhr = setInterval(weiter, TAKT);
+      if (bewegung && !darueber && !tastatur && !document.hidden) uhr = setInterval(weiter, TAKT);
     };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { imBild = e.isIntersecting; planen(); }, { threshold: 0.3 }).observe(karussell);
-    }
+    planen();
     karussell.addEventListener('mouseenter', () => { darueber = true; planen(); });
     karussell.addEventListener('mouseleave', () => { darueber = false; planen(); });
     // nur bei Bedienung mit der Tastatur anhalten (ein Mausklick lässt den Fokus sonst dauerhaft dort)

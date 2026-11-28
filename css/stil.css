@@ -950,20 +950,28 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
 
 /* ---------- Handy ---------- */
 @media (max-width: 760px) {
+  /* Handy: dasselbe Filmkorn, nur kleiner gezeichnet – wirkt feiner */
+  :root {
+  --korn: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 200 200'><filter id='k'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.4' intercept='-.7'/><feFuncG type='linear' slope='2.4' intercept='-.7'/><feFuncB type='linear' slope='2.4' intercept='-.7'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23k)'/></svg>");
+  }
   .fuss { font-size: 18px; }
   .fuss h4 { font-size: 12.5px; letter-spacing: .18em; }
-  .fuss::before {   /* Handy: Verlauf endet früher, damit unten mehr vom Hautfoto bleibt */
+  /* Handy: „innskin“-Streifen größer – beide Fototeile gleich stark vergrößert (seitlich nur leere Haut
+     abgeschnitten), damit sie nahtlos aneinander passen. 1020 = Breite des Ausschnitts um den Schriftzug */
+  .fuss { --praegung-hoehe: calc(100cqw * 285 / 1020); --haut-hoehe: calc(100cqw * 820 / 1020); }
+  .fuss::before {   /* Handy: Verlauf in vielen kleinen Stufen, dadurch weicher; endet früh, damit unten mehr vom Hautfoto bleibt */
     background:
-      linear-gradient(180deg, var(--fuss-ton) 0%, var(--fuss-ton) 40%, color-mix(in srgb, var(--fuss-ton) 70%, transparent) 55%, color-mix(in srgb, var(--fuss-ton) 35%, transparent) 68%, color-mix(in srgb, var(--fuss-ton) 15%, transparent) 80%, transparent 90%),
-      linear-gradient(to top, transparent calc(var(--haut-hoehe) * .7), var(--fuss-ton) var(--haut-hoehe)),
+      linear-gradient(180deg, var(--fuss-ton) 0%, var(--fuss-ton) 26%, color-mix(in srgb, var(--fuss-ton) 96%, transparent) 34%, color-mix(in srgb, var(--fuss-ton) 89%, transparent) 42%, color-mix(in srgb, var(--fuss-ton) 80%, transparent) 50%, color-mix(in srgb, var(--fuss-ton) 69%, transparent) 58%, color-mix(in srgb, var(--fuss-ton) 57%, transparent) 65%, color-mix(in srgb, var(--fuss-ton) 45%, transparent) 72%, color-mix(in srgb, var(--fuss-ton) 34%, transparent) 78%, color-mix(in srgb, var(--fuss-ton) 24%, transparent) 83%, color-mix(in srgb, var(--fuss-ton) 15%, transparent) 88%, color-mix(in srgb, var(--fuss-ton) 8%, transparent) 92%, color-mix(in srgb, var(--fuss-ton) 3%, transparent) 96%, transparent 100%),
+      linear-gradient(to top, transparent calc(var(--haut-hoehe) * 0.4), color-mix(in srgb, var(--fuss-ton) 12%, transparent) calc(var(--haut-hoehe) * 0.52), color-mix(in srgb, var(--fuss-ton) 30%, transparent) calc(var(--haut-hoehe) * 0.64), color-mix(in srgb, var(--fuss-ton) 52%, transparent) calc(var(--haut-hoehe) * 0.76), color-mix(in srgb, var(--fuss-ton) 74%, transparent) calc(var(--haut-hoehe) * 0.87), var(--fuss-ton) calc(var(--haut-hoehe) * 1.0)),
       linear-gradient(180deg, color-mix(in srgb, var(--dunkel) 86%, transparent) 0%, color-mix(in srgb, var(--dunkel) 76%, transparent) 70%, color-mix(in srgb, var(--dunkel) 58%, transparent) 100%),
-      url("../bilder/fuss-haut-oben.jpg") center bottom / 100% auto no-repeat,
+      url("../bilder/fuss-haut-oben.jpg") center bottom / calc(100% * 1368 / 1020) auto no-repeat,
       var(--fuss-ton);
   }
   .fuss-praegung {   /* Handy: oben nicht mehr abdunkeln, da der Verlauf darüber schon ausgelaufen ist */
+    aspect-ratio: 1020 / 285;
     background:
       linear-gradient(color-mix(in srgb, var(--dunkel) 58%, transparent), color-mix(in srgb, var(--dunkel) 52%, transparent)),
-      url("../bilder/fuss-haut-praegung.jpg?v=1795778706") center / 100% 100% no-repeat;
+      url("../bilder/fuss-haut-praegung.jpg?v=1795778706") center / calc(100% * 1368 / 1020) 100% no-repeat;
   }
   [data-einleitung="editorial"] .ev-editorial, [data-einleitung="foto"] .ev-foto { grid-template-columns: 1fr; }
   /* Behandlungen untereinander; ohne Darüberfahren am Handy zeigen alle vier ihr Bild */
@@ -1019,7 +1027,7 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
   .ueber-ort { display: none; }
   .preisbild { height: 110px; margin-bottom: 28px; }
 
-  .studio-bilder { padding: 0 0 110px 24px; }
+  .studio-bilder { order: -1; padding: 0 0 110px 24px; }   /* Handy: erst die zwei Studiobilder, dann der Text */
   .s-klein { width: 44%; left: 0; }
   .rundgang-start h3 { font-size: calc(34px * var(--ts)); }
   .studio-fakten div { grid-template-columns: 110px 1fr; }
