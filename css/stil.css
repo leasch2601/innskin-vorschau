@@ -952,7 +952,7 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
 @media (max-width: 760px) {
   /* Handy: dasselbe Filmkorn, nur kleiner gezeichnet – wirkt feiner */
   :root {
-  --korn: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 200 200'><filter id='k'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.4' intercept='-.7'/><feFuncG type='linear' slope='2.4' intercept='-.7'/><feFuncB type='linear' slope='2.4' intercept='-.7'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23k)'/></svg>");
+  --korn: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 200 200'><filter id='k'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.4' intercept='-.7'/><feFuncG type='linear' slope='2.4' intercept='-.7'/><feFuncB type='linear' slope='2.4' intercept='-.7'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23k)'/></svg>");
   }
   .fuss { font-size: 18px; }
   .fuss h4 { font-size: 12.5px; letter-spacing: .18em; }
@@ -1023,7 +1023,7 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
   .k2 { grid-column: 1 / 4; grid-row: 2; margin-top: 0; }
   .k3 { grid-column: 4 / 7; grid-row: 2; aspect-ratio: 1; }
   .k4, .collage-zitat { display: none; }
-  .ueber-text { grid-template-columns: 1fr; }
+  .ueber-text { grid-template-columns: 1fr; row-gap: 56px; }   /* mehr Luft zwischen Esthers und Meleks Text */
   .ueber-ort { display: none; }
   .preisbild { height: 110px; margin-bottom: 28px; }
 
