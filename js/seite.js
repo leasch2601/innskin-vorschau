@@ -213,7 +213,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const DAUER = 900, TAKT = 3000;
     const gleiten = `transform ${DAUER}ms cubic-bezier(.65, 0, .35, 1)`;
     let beschaeftigt = false;
-    const feldBreite = () => spur.firstElementChild.getBoundingClientRect().width;
+    // Breite aus dem Stil (nicht vom Bildschirm gemessen), damit es auch mit der 90-%-Verkleinerung am Computer genau passt
+    const feldBreite = () => parseFloat(getComputedStyle(spur.firstElementChild).width);
     const weiter = () => {
       if (beschaeftigt) return;
       beschaeftigt = true;

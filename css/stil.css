@@ -71,6 +71,14 @@
   --kopf-hoehe: 64px;
 }
 
+/* Am Computer alles auf 90 % – wirkt wie „Zoom 90 %“ im Browser (Leas Wunsch, 28.11.2026).
+   Handy und Tablet bleiben bei 100 %. Maße, die sich nach der Fensterhöhe richten, rechnen --zoom wieder heraus. */
+:root { --zoom: 1; }
+@media (min-width: 1001px) {
+  :root { --zoom: .9; }
+  html { zoom: .9; }
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-personen .person { transition: none; } }
@@ -652,7 +660,7 @@ h2 em, h3 em, .satz em {
 
 /* Rundgang: randloses Foto der Behandlungsliege, abgedunkelt, mit Korn; in der Mitte ein runder Knopf mit drehender Schrift */
 .rundgang {
-  position: relative; margin-top: clamp(72px, 9vw, 140px); height: clamp(440px, 72vh, 760px); overflow: hidden; isolation: isolate;
+  position: relative; margin-top: clamp(72px, 9vw, 140px); height: clamp(440px, calc(72vh / var(--zoom)), 760px); overflow: hidden; isolation: isolate;
   display: grid; place-items: center; text-align: center; color: var(--weiss); background: var(--dunkel);
 }
 .rundgang > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
@@ -813,7 +821,7 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
 .u-inhalt a i { margin-left: auto; font-style: normal; transition: transform .3s; }
 .u-inhalt a:hover i { transform: translateY(3px); }
 .u-kopf-bild, .u-bild { position: relative; margin: 0; overflow: hidden; isolation: isolate; border-radius: var(--rund-flaeche); background: color-mix(in srgb, var(--leise) 15%, transparent); }
-.u-kopf-bild { aspect-ratio: 4 / 5; max-height: calc(100vh - var(--kopf-hoehe) - 72px); }
+.u-kopf-bild { aspect-ratio: 4 / 5; max-height: calc(100vh / var(--zoom) - var(--kopf-hoehe) - 72px); }
 .u-kopf-bild img, .u-bild img, .u-karte img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .u-kopf-bild::after, .u-bild::after, .u-karte::after {   /* Filmkorn wie überall auf der Seite */
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
