@@ -293,12 +293,12 @@ document.addEventListener('DOMContentLoaded', () => {
   //               am Windows-/Linux-Computer (kann meist nicht telefonieren) nur „Jetzt geöffnet · heute bis 18 Uhr“
   //   geschlossen → „Jetzt Termin online buchen“ (zum Buchungssystem), mit Hinweis, wann das Studio wieder offen ist.
   // Am Desktop zeigt sich die Karte mit dem Text erst beim Darüberfahren, am Handy gibt es nur den runden Knopf.
-  // Österreichische Feiertage zählen als geschlossen. Das × schließt ihn für den ganzen Besuch
-  // (Merker im Sitzungsspeicher des Browsers, bleibt auf dem Gerät, beim Schließen des Fensters weg).
+  // Österreichische Feiertage zählen als geschlossen. Das × schließt ihn nur auf der aktuellen Seite;
+  // nach dem Neuladen oder auf der nächsten Seite kommt er wieder (es wird nichts gespeichert).
   // Solange Rundgang oder Fußbereich zu sehen sind, tritt er zur Seite – dort stehen die Angaben ohnehin.
   const OEFFNUNG = { tage: [1, 2, 3, 4, 5], von: 9, bis: 18 };   // Mo–Fr 9–18 Uhr laut Google-Eintrag (plan/seitenplan.md)
   const TEL = '+43 664 99552203', TEL_LINK = 'tel:+4366499552203', BUCHEN = 'https://innskin.belbo.com/';
-  const MERKER = 'innskin-schnell-zu', ERSCHEINT_NACH = 8000;
+  const ERSCHEINT_NACH = 8000;
   const TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
   const wien = (datum) => {   // Datum und Uhrzeit in Innsbruck
@@ -372,15 +372,12 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(() => zeichne(), 60e3);   // springt z. B. um 18 Uhr von selbst auf „geschlossen“
   window.innskinSchnell = zeichne;      // nur zum Ausprobieren: innskinSchnell(new Date('2026-11-30T10:00:00+01:00'), false)
 
-  let weggeklickt = false;
-  try { weggeklickt = sessionStorage.getItem(MERKER) === '1'; } catch (fehler) { /* Speicher gesperrt – dann eben nicht merken */ }
-  if (!weggeklickt) {
-    setTimeout(() => schnell.classList.add('da'), ERSCHEINT_NACH);
-  }
+  let weggeklickt = false;   // gilt nur, bis die Seite neu geladen wird
+  setTimeout(() => { if (!weggeklickt) schnell.classList.add('da'); }, ERSCHEINT_NACH);
   schnell.addEventListener('click', (e) => {
     if (!e.target.closest('.schnell-zu')) return;
+    weggeklickt = true;
     schnell.classList.remove('da');
-    try { sessionStorage.setItem(MERKER, '1'); } catch (fehler) { /* siehe oben */ }
   });
   const imWeg = document.querySelectorAll('.rundgang, .fuss');
   if (imWeg.length && 'IntersectionObserver' in window) {

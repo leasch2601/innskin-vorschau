@@ -787,6 +787,7 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
   border-top: 1px solid color-mix(in srgb, var(--auf-dunkel) 28%, transparent);
   font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
 }
+.fuss-ki { margin: 14px 0 0; font-size: 13px; line-height: 1.5; opacity: .7; }   /* Hinweis auf KI-Fotos (KI-Verordnung, Art. 50) */
 
 /* ================= UNTERSEITEN (gesicht, haut, koerper, beauty, maenner – erzeugt mit werkzeug/unterseiten.py) ================= */
 /* Kopf: dunkel, links groß der Bereich wie im Behandlungs-Feld der Startseite, rechts das hohe Foto mit Korn */
