@@ -71,12 +71,13 @@
   --kopf-hoehe: 64px;
 }
 
-/* Am Computer alles auf 90 % – wirkt wie „Zoom 90 %“ im Browser (Leas Wunsch, 28.11.2026).
+/* Am Computer: Aufbau wie „Zoom 80 %“, Schrift wie „Zoom 90 %“ (Leas Wunsch, 28.11.2026).
+   --zoom verkleinert alles auf 80 %, --schrift vergrößert jede Schriftgröße wieder um 90/80 = 1,125.
    Handy und Tablet bleiben bei 100 %. Maße, die sich nach der Fensterhöhe richten, rechnen --zoom wieder heraus. */
-:root { --zoom: 1; }
+:root { --zoom: 1; --schrift: 1; }
 @media (min-width: 1001px) {
-  :root { --zoom: .9; }
-  html { zoom: .9; }
+  :root { --zoom: .8; --schrift: 1.125; }
+  html { zoom: .8; }
 }
 
 * { box-sizing: border-box; }
@@ -88,7 +89,7 @@ body {
   background: var(--grund);
   color: var(--text);
   font-family: var(--schrift-text);
-  font-size: 16px;
+  font-size: calc(16px * var(--schrift));
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   transition: background-color .3s, color .3s;
@@ -108,15 +109,15 @@ h1, h2, h3, .satz {
   text-transform: var(--titel-versal); letter-spacing: var(--titel-sperrung);
   line-height: 1.05; margin: 0;
 }
-h2 { font-size: calc(clamp(38px, 5.4vw, 68px) * var(--ts)); }
-h3 { font-size: calc(28px * var(--ts)); }
+h2 { font-size: calc(calc(clamp(38px, 5.4vw, 68px) * var(--ts)) * var(--schrift)); }
+h3 { font-size: calc(calc(28px * var(--ts)) * var(--schrift)); }
 h2 em, h3 em, .satz em {
   font-style: var(--em-stil); font-weight: var(--em-gewicht); color: var(--em-farbe);
 }
 
 .label {
   display: inline-flex; align-items: center; gap: 10px;
-  font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+  font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
   color: var(--akzent); margin: 0 0 20px;
 }
 .stern { width: 14px; height: 14px; flex: none; fill: currentColor; }
@@ -130,7 +131,7 @@ h2 em, h3 em, .satz em {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 15px 26px; border-radius: var(--rund-knopf);
   background: var(--dunkel); color: var(--auf-dunkel);
-  font-family: var(--schrift-text); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  font-family: var(--schrift-text); font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
   text-decoration: none; border: 1px solid var(--dunkel); cursor: pointer;
   transition: background .2s, color .2s, border-color .2s;
 }
@@ -164,7 +165,7 @@ h2 em, h3 em, .satz em {
 }
 .menue { display: flex; gap: 28px; }
 .menue a, .kopf-rechts a.text {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none;
+  font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none;
 }
 .menue a:hover, .kopf-rechts a.text:hover { color: var(--akzent); }
 .kopf-logo { opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; pointer-events: none; }
@@ -174,7 +175,7 @@ h2 em, h3 em, .satz em {
 .kopf-rechts .knopf { padding: 11px 18px; }
 .menue-knopf {
   display: none; align-items: center; gap: 8px; padding: 10px 2px; border: 0; background: none; cursor: pointer;
-  font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
 }
 .menue-knopf span { display: block; width: 18px; height: 1px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; transition: box-shadow .2s, transform .2s; }
 .kopf.offen .menue-knopf span { box-shadow: none; transform: rotate(45deg); }
@@ -226,7 +227,7 @@ h2 em, h3 em, .satz em {
   width: calc(var(--W) * .94); margin: 0 auto;
   display: flex; justify-content: space-between; gap: 16px; padding: 11px 0;
   border-top: 1px solid currentColor; border-bottom: 1px solid currentColor;
-  font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
 }
 .hero-meta a { text-decoration: none; }
 .hero-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -272,7 +273,7 @@ h2 em, h3 em, .satz em {
 .hero-unterzeile {
   position: absolute; z-index: 6; right: calc(var(--W) * .03); top: calc(var(--W) * .1893); margin: 0;
   font-family: var(--schrift-text); font-weight: 500; text-transform: uppercase; letter-spacing: .16em; line-height: 1; text-align: right;
-  font-size: clamp(11px, calc(var(--W) * .0128), 20px);
+  font-size: calc(clamp(11px, calc(var(--W) * .0128), 20px) * var(--schrift));
   margin-right: -.16em; /* Sperrung am Zeilenende ausgleichen, damit es bündig mit dem Logo endet */
 }
 
@@ -283,7 +284,7 @@ h2 em, h3 em, .satz em {
   margin: 0;
   font-family: var(--schrift-titel); font-weight: var(--titel-gewicht);
   text-transform: var(--titel-versal); letter-spacing: var(--titel-sperrung);
-  font-size: calc(var(--W) * .036 * var(--ts)); line-height: 1.06;
+  font-size: calc(calc(var(--W) * .036 * var(--ts)) * var(--schrift)); line-height: 1.06;
 }
 .hero-slogan em { font-style: var(--em-stil); font-weight: var(--em-gewicht); color: var(--em-farbe); }
 .hero-zeile .knopf { margin-top: calc(var(--W) * .022); }
@@ -312,7 +313,7 @@ h2 em, h3 em, .satz em {
 .laufband-spur { display: flex; width: max-content; animation: lauf 48s linear infinite; }
 .laufband span {
   display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap;
-  font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  font-size: calc(12px * var(--schrift)); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
 }
 .laufband .punkt { flex: none; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .75; }
 @keyframes lauf { to { transform: translateX(-50%); } }
@@ -331,7 +332,7 @@ h2 em, h3 em, .satz em {
 
 /* ---------- Einleitung: vier Vorschläge (data-einleitung), ohne Bildchen im Text ---------- */
 .satz {
-  font-size: calc(clamp(30px, 4.2vw, 54px) * var(--ts)); line-height: 1.25;
+  font-size: calc(calc(clamp(30px, 4.2vw, 54px) * var(--ts)) * var(--schrift)); line-height: 1.25;
   max-width: 22em; margin: 0 auto 40px; text-align: center; text-wrap: balance;
 }
 .satz .leise { color: var(--leise); opacity: .75; }
@@ -346,12 +347,12 @@ h2 em, h3 em, .satz em {
 .ev-editorial .satz { text-align: left; margin: 0 0 30px; max-width: 16em; }
 .ev-bereiche {
   display: flex; flex-wrap: wrap; row-gap: 8px; margin: 0 0 34px;
-  font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--leise);
+  font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--leise);
 }
 .ev-bereiche span + span::before { content: "•"; margin: 0 16px; opacity: .7; }
 .ev-link {
   display: inline-block; padding-bottom: 6px; border-bottom: 1px solid currentColor; color: var(--text); text-decoration: none;
-  font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
 }
 .ev-link:hover { color: var(--akzent); }
 
@@ -360,7 +361,7 @@ h2 em, h3 em, .satz em {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center;
 }
 .ev-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--rund-flaeche); }
-.ev-foto .satz { text-align: left; margin: 0 0 32px; max-width: 15em; font-size: calc(clamp(26px, 2.9vw, 40px) * var(--ts)); }
+.ev-foto .satz { text-align: left; margin: 0 0 32px; max-width: 15em; font-size: calc(calc(clamp(26px, 2.9vw, 40px) * var(--ts)) * var(--schrift)); }
 
 /* b) Wort für Wort: die Wörter werden beim Scrollen nacheinander dunkel (seite.js) */
 .bewegung .ev-woerter .wort { opacity: .18; transition: opacity .5s ease; }
@@ -385,7 +386,7 @@ h2 em, h3 em, .satz em {
 .karussell-pfeil {
   position: absolute; top: 50%; z-index: 2; translate: 0 -50%;
   width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-  color: var(--weiss); font-size: 18px; line-height: 1;
+  color: var(--weiss); font-size: calc(18px * var(--schrift)); line-height: 1;
   background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .45);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: background .25s, color .25s;
@@ -431,18 +432,18 @@ h2 em, h3 em, .satz em {
 }
 .leistung h3 { margin-bottom: clamp(18px, 8cqw, 28px); text-shadow: 0 2px 30px rgb(0 0 0 / .18); }
 .l-wort {
-  display: block; font-size: calc(clamp(38px, 17cqw, 84px) * var(--ts)); line-height: .9; letter-spacing: -.01em;
+  display: block; font-size: calc(calc(clamp(38px, 17cqw, 84px) * var(--ts)) * var(--schrift)); line-height: .9; letter-spacing: -.01em;
 }
 .l-zusatz {
   display: block; margin-top: clamp(10px, 4cqw, 14px);
-  font-family: var(--schrift-text); font-size: 10.5px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
+  font-family: var(--schrift-text); font-size: calc(10.5px * var(--schrift)); font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
 }
 .l-details {
   display: flex; align-items: center; gap: clamp(12px, 5cqw, 20px);
   padding-top: clamp(14px, 6cqw, 20px); border-top: 1px solid rgb(255 255 255 / .4);
 }
-.l-nr { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: clamp(26px, 11cqw, 42px); line-height: 1; }
-.l-details ul { list-style: none; margin: 0; padding: 0; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; line-height: 1.85; text-transform: uppercase; min-height: calc(3 * 1.85em); }   /* immer Platz für drei Zeilen – sonst sitzt „Haut“ (zwei Einträge) tiefer */
+.l-nr { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: calc(clamp(26px, 11cqw, 42px) * var(--schrift)); line-height: 1; }
+.l-details ul { list-style: none; margin: 0; padding: 0; font-size: calc(10.5px * var(--schrift)); font-weight: 600; letter-spacing: .16em; line-height: 1.85; text-transform: uppercase; min-height: calc(3 * 1.85em); }   /* immer Platz für drei Zeilen – sonst sitzt „Haut“ (zwei Einträge) tiefer */
 
 /* ---------- Zwischenteil: Satz zur Haut, darunter zwei gerade Logo-Bänder, gegenläufig ---------- */
 .abschnitt.doppelband {
@@ -476,7 +477,7 @@ h2 em, h3 em, .satz em {
 .reiter button {
   border: 1px solid var(--linie-stark); background: transparent; cursor: pointer;
   padding: 10px 16px; border-radius: var(--rund-knopf);
-  font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
 }
 .reiter button:hover { border-color: var(--dunkel); }
 .reiter button[aria-selected="true"] { background: var(--dunkel); border-color: var(--dunkel); color: var(--auf-dunkel); }
@@ -484,19 +485,19 @@ h2 em, h3 em, .satz em {
 
 .preisblatt[hidden] { display: none; }
 .preisblatt-intro { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 64px; margin-bottom: 40px; align-items: start; }
-.preisblatt-intro h3 { font-size: calc(clamp(34px, 4vw, 48px) * var(--ts)); }
-.preisblatt-intro p { margin: 0; max-width: 40em; color: var(--leise); font-size: 18px; line-height: 1.55; }
+.preisblatt-intro h3 { font-size: calc(calc(clamp(34px, 4vw, 48px) * var(--ts)) * var(--schrift)); }
+.preisblatt-intro p { margin: 0; max-width: 40em; color: var(--leise); font-size: calc(18px * var(--schrift)); line-height: 1.55; }
 
 .preisgruppen { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 7vw, 110px); align-items: start; }
 .preisgruppen h4 {
-  font-family: var(--schrift-text); font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--schrift-text); font-size: calc(15px * var(--schrift)); font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   margin: 0 0 14px;
 }
 .preisliste { list-style: none; margin: 0; padding: 0; }
 .preisliste li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--linie); }
 .preisliste li:first-child { border-top: 1px solid var(--linie); }
 .preisliste .preis { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
-.preis-hinweis { margin: 32px 0 0; font-size: 16px; color: var(--leise); }
+.preis-hinweis { margin: 32px 0 0; font-size: calc(16px * var(--schrift)); color: var(--leise); }
 /* Foto als flacher Streifen zwischen Reitern und Preisen – die Preisliste bleibt im Vordergrund */
 .preisbild {
   position: relative; margin: 0 0 40px; height: clamp(110px, 13.5vw, 210px);   /* flacher Streifen; das Foto füllt die volle Breite und wird nur in der Höhe beschnitten */
@@ -510,17 +511,17 @@ h2 em, h3 em, .satz em {
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 #preise .reiter { margin-bottom: 28px; padding-bottom: 12px; }
-#preise .reiter button { font-size: 12.5px; }
+#preise .reiter button { font-size: calc(12.5px * var(--schrift)); }
 .preisblatt-intro { grid-template-columns: 1fr 1.4fr; }
 .preisgruppen:has(h4) { gap: 32px clamp(32px, 7vw, 110px); }
 .preisgruppen ul + h4 { margin-top: 36px; }   /* zweite Gruppe in derselben Spalte (z. B. „Außerdem“ unter Lash & Brow) */
 .preis-termin { margin-top: 44px; }
 .preisliste li { padding: 16px 0; gap: 24px; }
-.preisliste li > span:first-child { font-size: 17.5px; }
-.preisliste .dauer { display: block; margin-top: 4px; font-size: 14px; color: var(--leise); }
-.preisliste .info { display: block; margin-top: 4px; max-width: 34em; font-size: 14px; line-height: 1.45; color: var(--leise); }   /* kurze Beschreibung aus der Preisliste */
+.preisliste li > span:first-child { font-size: calc(17.5px * var(--schrift)); }
+.preisliste .dauer { display: block; margin-top: 4px; font-size: calc(14px * var(--schrift)); color: var(--leise); }
+.preisliste .info { display: block; margin-top: 4px; max-width: 34em; font-size: calc(14px * var(--schrift)); line-height: 1.45; color: var(--leise); }   /* kurze Beschreibung aus der Preisliste */
 .preisliste .dauer + .info { margin-top: 2px; }   /* Dauer klein unter dem Namen */
-.preisliste .preis { font-size: 18px; }
+.preisliste .preis { font-size: calc(18px * var(--schrift)); }
 
 /* Wechsel: das neue Bild kommt sanft aus der Unschärfe */
 .preisbild .pb {
@@ -547,7 +548,7 @@ h2 em, h3 em, .satz em {
 .reiter button[aria-selected="true"] { background: var(--dunkel); border-color: var(--dunkel); color: var(--auf-dunkel); }
 .reiter button[aria-selected="true"]::before { opacity: .7; }
 #preise .kopfzeile { margin-bottom: 22px; }   /* Kategorien näher an „Unsere Preise“ */
-.reiter-hinweis { margin: 0 0 12px; font-size: 13px; color: var(--leise); }
+.reiter-hinweis { margin: 0 0 12px; font-size: calc(13px * var(--schrift)); color: var(--leise); }
 
 /* ===== Vorschläge für die Kategorie-Zeile (data-kategorien): leiste · text · kurz – alle in einer Zeile ===== */
 #preise .reiter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
@@ -562,7 +563,7 @@ h2 em, h3 em, .satz em {
 }
 [data-kategorien="leiste"] .reiter button {
   flex: 1 1 0; justify-content: center; border: 0; border-radius: 0; padding: 13px 10px;
-  background: none; font-size: 11.5px; letter-spacing: .12em;
+  background: none; font-size: calc(11.5px * var(--schrift)); letter-spacing: .12em;
 }
 [data-kategorien="leiste"] .reiter button::before { display: none; }
 [data-kategorien="leiste"] .reiter button + button { box-shadow: inset 1px 0 0 var(--linie); }
@@ -574,7 +575,7 @@ h2 em, h3 em, .satz em {
 [data-kategorien="text"] #preise .reiter { gap: 0; padding-bottom: 14px; border-bottom: 1px solid var(--linie-stark); }
 [data-kategorien="text"] .reiter button {
   border: 0; border-radius: 0; background: none; padding: 4px 0; color: var(--leise);
-  font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-size: calc(20px * var(--ts)); letter-spacing: 0; text-transform: none;
+  font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-size: calc(calc(20px * var(--ts)) * var(--schrift)); letter-spacing: 0; text-transform: none;
 }
 [data-kategorien="text"] .reiter button::before { display: none; }
 [data-kategorien="text"] .reiter button:not(:last-child)::after { content: "/"; margin: 0 16px; color: var(--linie-stark); font-style: normal; }
@@ -592,7 +593,7 @@ h2 em, h3 em, .satz em {
 /* Editorial-Collage auf Espresso: Bilder versetzt in einem 12er-Raster, alle mit Filmkorn */
 .ueber-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: clamp(24px, 3vw, 40px); }
 .ueber-kopf .label { margin: 0; }
-.ueber-ort { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--akzent-hell); }
+.ueber-ort { margin: 0; font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--akzent-hell); }
 .collage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(0, auto); gap: clamp(12px, 1.6vw, 24px); position: relative; }
 .k { position: relative; margin: 0; overflow: hidden; isolation: isolate; border-radius: var(--rund-flaeche); background: color-mix(in srgb, var(--auf-dunkel) 10%, transparent); }
 .k img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s cubic-bezier(.2, .75, .15, 1); }
@@ -607,38 +608,38 @@ h2 em, h3 em, .satz em {
 .k4 { grid-column: 9 / 12; grid-row: 2; aspect-ratio: 1; align-self: end; }
 .collage-name {
   grid-column: 1 / 9; grid-row: 2; align-self: end; z-index: 2; margin: 0 0 clamp(18px, 2.4vw, 36px) clamp(18px, 2.4vw, 36px);
-  color: var(--weiss); font-size: calc(clamp(56px, 8.5vw, 150px) * var(--ts)); line-height: .86; letter-spacing: -.02em;
+  color: var(--weiss); font-size: calc(calc(clamp(56px, 8.5vw, 150px) * var(--ts)) * var(--schrift)); line-height: .86; letter-spacing: -.02em;
   text-shadow: 0 4px 40px rgb(0 0 0 / .25); pointer-events: none;
 }
 .collage-name em { color: var(--weiss); }
 .collage-zitat {
   grid-column: 12 / 13; grid-row: 2; align-self: end; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg);
-  font-family: var(--schrift-titel); font-style: italic; font-size: calc(clamp(22px, 2vw, 32px) * var(--ts)); color: var(--akzent-hell);
+  font-family: var(--schrift-titel); font-style: italic; font-size: calc(calc(clamp(22px, 2vw, 32px) * var(--ts)) * var(--schrift)); color: var(--akzent-hell);
 }
 .ueber-text {
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 110px);
   margin-top: clamp(48px, 6vw, 88px); padding-top: 32px; border-top: 1px solid color-mix(in srgb, var(--auf-dunkel) 25%, transparent);
 }
-.ueber-text h3 { font-size: calc(clamp(28px, 2.6vw, 38px) * var(--ts)); margin-bottom: 12px; }
-.ueber-text p { margin: 0; font-size: 16px; line-height: 1.6; opacity: .9; }
-.ueber-nr { font-family: var(--schrift-titel); font-style: italic; font-size: 18px !important; color: var(--akzent-hell); margin-bottom: 10px !important; }
-.ueber-zitat { margin-top: 20px !important; font-family: var(--schrift-titel); font-style: italic; font-size: calc(22px * var(--ts)) !important; line-height: 1.3 !important; color: var(--akzent-hell); opacity: 1 !important; }
+.ueber-text h3 { font-size: calc(calc(clamp(28px, 2.6vw, 38px) * var(--ts)) * var(--schrift)); margin-bottom: 12px; }
+.ueber-text p { margin: 0; font-size: calc(16px * var(--schrift)); line-height: 1.6; opacity: .9; }
+.ueber-nr { font-family: var(--schrift-titel); font-style: italic; font-size: calc(18px * var(--schrift))!important; color: var(--akzent-hell); margin-bottom: 10px !important; }
+.ueber-zitat { margin-top: 20px !important; font-family: var(--schrift-titel); font-style: italic; font-size: calc(calc(22px * var(--ts)) * var(--schrift))!important; line-height: 1.3 !important; color: var(--akzent-hell); opacity: 1 !important; }
 
 /* ---------- Studio & Rundgang ---------- */
 
 /* links eine Infobox wie im Magazin, rechts zwei Fotos übereinander geschoben (beide mit Korn) */
 .studio { padding-bottom: 0; }   /* der Rundgang-Streifen schließt direkt an den dunklen Fußbereich an */
 .studio-raster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
-.studio-text h2 { margin-bottom: 24px; font-size: calc(clamp(44px, 5.6vw, 88px) * var(--ts)); line-height: .95; }
-.studio-satz { margin: 0; max-width: 30em; font-size: 18px; line-height: 1.6; }
+.studio-text h2 { margin-bottom: 24px; font-size: calc(calc(clamp(44px, 5.6vw, 88px) * var(--ts)) * var(--schrift)); line-height: .95; }
+.studio-satz { margin: 0; max-width: 30em; font-size: calc(18px * var(--schrift)); line-height: 1.6; }
 .studio-fakten { margin: clamp(32px, 4vw, 48px) 0 0; }
 .studio-fakten div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--linie-stark); }
 .studio-fakten div:last-child { border-bottom: 1px solid var(--linie-stark); }
-.studio-fakten dt { padding-top: 5px; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--akzent); }
-.studio-fakten dd { margin: 0; font-size: 17px; line-height: 1.65; }
+.studio-fakten dt { padding-top: 5px; font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--akzent); }
+.studio-fakten dd { margin: 0; font-size: calc(17px * var(--schrift)); line-height: 1.65; }
 .studio-fakten a { color: inherit; text-decoration: none; }
 .studio-fakten a:hover { color: var(--akzent); }
-.studio-fakten .weg { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--akzent); }
+.studio-fakten .weg { display: inline-block; margin-top: 6px; font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--akzent); }
 .studio-bilder { position: relative; padding: 0 0 clamp(70px, 9vw, 140px) clamp(40px, 8vw, 130px); }
 .s-bild { position: relative; margin: 0; overflow: hidden; isolation: isolate; border-radius: var(--rund-flaeche); }
 .s-bild img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s cubic-bezier(.2, .75, .15, 1); }
@@ -654,9 +655,9 @@ h2 em, h3 em, .satz em {
 .s-klein img { object-position: 30% 50%; }
 .s-bild figcaption {
   position: absolute; left: 16px; bottom: 14px; z-index: 2; display: flex; gap: 10px; align-items: baseline; color: var(--weiss);
-  font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 14px rgb(0 0 0 / .55);
+  font-size: calc(10.5px * var(--schrift)); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 14px rgb(0 0 0 / .55);
 }
-.s-bild figcaption span { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: 18px; letter-spacing: 0; }
+.s-bild figcaption span { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: calc(18px * var(--schrift)); letter-spacing: 0; }
 
 /* Rundgang: randloses Foto der Behandlungsliege, abgedunkelt, mit Korn; in der Mitte ein runder Knopf mit drehender Schrift */
 .rundgang {
@@ -670,11 +671,11 @@ h2 em, h3 em, .satz em {
 }
 .rundgang::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: var(--korn); opacity: .5; mix-blend-mode: overlay; }
 .rundgang-start { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 3vw, 36px); padding: 24px; }
-.rundgang-start h3 { margin: 0; color: var(--weiss); font-size: calc(clamp(40px, 5.4vw, 84px) * var(--ts)); line-height: .95; text-shadow: 0 2px 40px rgb(0 0 0 / .25); }
+.rundgang-start h3 { margin: 0; color: var(--weiss); font-size: calc(calc(clamp(40px, 5.4vw, 84px) * var(--ts)) * var(--schrift)); line-height: .95; text-shadow: 0 2px 40px rgb(0 0 0 / .25); }
 .rundgang-start h3 em { color: var(--weiss); }
-.rundgang-start p { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.rundgang-start p { margin: 0; font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
 .rundgang-knopf {
-  position: relative; display: grid; place-items: center; width: clamp(150px, 14vw, 190px); aspect-ratio: 1; padding: 0;
+  position: relative; display: grid; place-items: center; width: calc(clamp(150px, 14vw, 190px) * var(--schrift)); aspect-ratio: 1; padding: 0;   /* Ringschrift wächst mit --schrift */
   border: 1px solid rgb(255 255 255 / .5); border-radius: 50%; cursor: pointer; color: var(--weiss);
   background: rgb(255 255 255 / .08); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   transition: background .4s ease, transform .4s ease;
@@ -682,8 +683,8 @@ h2 em, h3 em, .satz em {
 .rundgang-knopf:hover, .rundgang-knopf:focus-visible { background: rgb(255 255 255 / .2); transform: scale(1.05); }
 .rundgang-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bewegung .rundgang-ring { animation: drehen 26s linear infinite; }
-.rundgang-ring text { font-family: var(--schrift-text); font-size: 10px; font-weight: 600; letter-spacing: .1em; fill: currentColor; }
-.rundgang-mitte { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: clamp(34px, 3.2vw, 46px); line-height: 1; }
+.rundgang-ring text { font-family: var(--schrift-text); font-size: calc(10px * var(--schrift)); font-weight: 600; letter-spacing: .1em; fill: currentColor; }
+.rundgang-mitte { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: calc(clamp(34px, 3.2vw, 46px) * var(--schrift)); line-height: 1; }
 @keyframes drehen { to { transform: rotate(360deg); } }
 
 /* ---------- Schnell-Knopf unten rechts (js/seite.js): runder Ring-Knopf wie beim Rundgang + kleine Karte ---------- */
@@ -707,14 +708,14 @@ h2 em, h3 em, .satz em {
 }
 .schnell-karte::after { content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: 12px; }   /* Brücke zum Kreis, damit die Karte beim Hinüberfahren nicht verschwindet */
 .schnell:hover .schnell-karte, .schnell-knopf:focus-visible .schnell-karte { opacity: 1; visibility: visible; transform: translate(0, -50%); transition-delay: 0s; }
-.schnell-status { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--akzent-hell); white-space: nowrap; }
+.schnell-status { display: flex; align-items: center; gap: 8px; font-size: calc(10.5px * var(--schrift)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--akzent-hell); white-space: nowrap; }
 .schnell-status i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #A9C4A1; }   /* zartes Grün = geöffnet */
 [data-zustand="zu"] .schnell-status i { background: var(--akzent-hell); opacity: .7; }
 .bewegung .schnell:not([data-zustand="zu"]) .schnell-status i { animation: puls 2.6s ease-out infinite; }
 @keyframes puls { 0% { box-shadow: 0 0 0 0 rgb(169 196 161 / .6); } 70%, 100% { box-shadow: 0 0 0 8px rgb(169 196 161 / 0); } }
-.schnell-haupt { font-size: 16px; letter-spacing: .02em; white-space: nowrap; }
+.schnell-haupt { font-size: calc(16px * var(--schrift)); letter-spacing: .02em; white-space: nowrap; }
 .schnell-rund {
-  position: relative; flex: none; display: grid; place-items: center; width: 92px; aspect-ratio: 1;
+  position: relative; flex: none; display: grid; place-items: center; width: calc(92px * var(--schrift)); aspect-ratio: 1;
   border: 1px solid rgb(255 255 255 / .45); border-radius: 50%; transition: transform .4s ease;
 }
 a.schnell-knopf:hover .schnell-rund, a.schnell-knopf:focus-visible .schnell-rund { transform: scale(1.06); }
@@ -736,16 +737,16 @@ a.schnell-knopf:hover .schnell-rund, a.schnell-knopf:focus-visible .schnell-rund
 a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underline-offset: 3px; }
 .schnell-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bewegung .schnell-ring { animation: drehen 26s linear infinite; }
-.schnell-ring text { font-family: var(--schrift-text); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; fill: currentColor; }
+.schnell-ring text { font-family: var(--schrift-text); font-size: calc(10.5px * var(--schrift)); font-weight: 600; letter-spacing: .08em; fill: currentColor; }
 .schnell-mitte { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .schnell-zu {
   position: absolute; top: -10px; right: -6px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
   border: 1px solid var(--linie-stark); border-radius: 50%; background: var(--grund); color: var(--text);
-  font: 16px/1 var(--schrift-text); cursor: pointer; box-shadow: 0 4px 12px rgb(46 33 28 / .15);
+  font: calc(16px * var(--schrift))/1 var(--schrift-text); cursor: pointer; box-shadow: 0 4px 12px rgb(46 33 28 / .15);
 }
 .schnell-zu:hover { background: var(--weiss); }
 @media (hover: none), (max-width: 760px) {   /* Handy und Tablet: nur der runde Knopf */
-  .schnell-rund { width: 76px; }
+  .schnell-rund { width: calc(76px * var(--schrift)); }
   .schnell-karte { display: none; }
 }
 .rundgang iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; }
@@ -757,7 +758,7 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
    darunter nahtlos der Streifen mit dem eingeprägten „Innskin“ – bei etwa 4/5 der Buchstabenhöhe endet die Seite. */
 .fuss {
   position: relative; isolation: isolate; overflow: hidden;
-  color: var(--auf-dunkel); font-size: 20px; background: var(--dunkel);
+  color: var(--auf-dunkel); font-size: calc(20px * var(--schrift)); background: var(--dunkel);
   container-type: inline-size; --praegung-hoehe: calc(100cqw * 285 / 1368);   /* Höhe des Präge-Streifens = Breite × Seitenverhältnis */
   --haut-hoehe: calc(100cqw * 820 / 1368);   /* Höhe des oberen Hautfotos bei voller Breite */
   --fuss-ton: #4A362C;   /* Espresso, leicht zum warmen Braun des Hautfotos gemischt */
@@ -785,7 +786,7 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
   display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1.6fr; gap: 40px;   /* Kontakt etwas breiter für die Adresse */
   padding: 0 0 56px;
 }
-.fuss h4 { margin: 0 0 18px; font-size: 14px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--akzent-hell); }
+.fuss h4 { margin: 0 0 18px; font-size: calc(14px * var(--schrift)); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--akzent-hell); }
 .fuss ul { list-style: none; margin: 0; padding: 0; line-height: 1.7; }
 .fuss li + li { margin-top: 6px; }
 .fuss a { text-decoration: none; }
@@ -793,31 +794,31 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
 .fuss-zeile {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 22px 0 8px;
   border-top: 1px solid color-mix(in srgb, var(--auf-dunkel) 28%, transparent);
-  font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  font-size: calc(14px * var(--schrift)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
 }
-.fuss-ki { margin: 14px 0 0; font-size: 13px; line-height: 1.5; opacity: .7; }   /* Hinweis auf KI-Fotos (KI-Verordnung, Art. 50) */
+.fuss-ki { margin: 14px 0 0; font-size: calc(13px * var(--schrift)); line-height: 1.5; opacity: .7; }   /* Hinweis auf KI-Fotos (KI-Verordnung, Art. 50) */
 
 /* ================= UNTERSEITEN (gesicht, haut, koerper, beauty, maenner – erzeugt mit werkzeug/unterseiten.py) ================= */
 /* Kopf: dunkel, links groß der Bereich wie im Behandlungs-Feld der Startseite, rechts das hohe Foto mit Korn */
 .u-kopf { padding: calc(var(--kopf-hoehe) + clamp(28px, 4vw, 64px)) 0 clamp(56px, 7vw, 110px); }
 .u-kopf-raster { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: end; }
-.u-zurueck { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; text-decoration: none; color: var(--akzent-hell); }
+.u-zurueck { display: inline-block; font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; text-decoration: none; color: var(--akzent-hell); }
 .u-zurueck:hover { color: var(--auf-dunkel); }
 .u-zurueck.dunkel { color: var(--akzent); }
 .u-zurueck.dunkel:hover { color: var(--text); }
 .u-kopf-text .u-zurueck { margin-bottom: clamp(48px, 8vw, 140px); }
-.u-nr { margin: 0 0 6px; font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: clamp(30px, 3.2vw, 48px); line-height: 1; color: var(--akzent-hell); }
+.u-nr { margin: 0 0 6px; font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: calc(clamp(30px, 3.2vw, 48px) * var(--schrift)); line-height: 1; color: var(--akzent-hell); }
 .u-titel { margin: 0; color: var(--weiss); }
-.u-wort { display: block; font-size: calc(clamp(76px, 11.5vw, 200px) * var(--ts)); line-height: .84; letter-spacing: -.02em; }
-.u-zusatz { display: block; margin-top: clamp(16px, 2vw, 26px); font-family: var(--schrift-text); font-size: 12px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
-.u-intro { margin: clamp(28px, 3vw, 40px) 0 0; max-width: 34em; font-size: 18px; line-height: 1.6; opacity: .9; }
+.u-wort { display: block; font-size: calc(calc(clamp(76px, 11.5vw, 200px) * var(--ts)) * var(--schrift)); line-height: .84; letter-spacing: -.02em; }
+.u-zusatz { display: block; margin-top: clamp(16px, 2vw, 26px); font-family: var(--schrift-text); font-size: calc(12px * var(--schrift)); font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+.u-intro { margin: clamp(28px, 3vw, 40px) 0 0; max-width: 34em; font-size: calc(18px * var(--schrift)); line-height: 1.6; opacity: .9; }
 .u-inhalt { list-style: none; margin: clamp(32px, 4vw, 52px) 0 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--auf-dunkel) 25%, transparent); }
 .u-inhalt a {
   display: flex; align-items: baseline; gap: 18px; padding: 15px 0; text-decoration: none;
   border-bottom: 1px solid color-mix(in srgb, var(--auf-dunkel) 25%, transparent);
-  font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  font-size: calc(13px * var(--schrift)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
 }
-.u-inhalt a span { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--akzent-hell); }
+.u-inhalt a span { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: calc(22px * var(--schrift)); letter-spacing: 0; text-transform: none; color: var(--akzent-hell); }
 .u-inhalt a i { margin-left: auto; font-style: normal; transition: transform .3s; }
 .u-inhalt a:hover i { transform: translateY(3px); }
 .u-kopf-bild, .u-bild { position: relative; margin: 0; overflow: hidden; isolation: isolate; border-radius: var(--rund-flaeche); background: color-mix(in srgb, var(--leise) 15%, transparent); }
@@ -835,19 +836,19 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
 .bild-rechts .u-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .bild-rechts .u-bild { order: 2; }
 .u-bild { position: sticky; top: calc(var(--kopf-hoehe) + 32px); aspect-ratio: 4 / 5; }
-.u-teil-nr { margin: 0 0 16px; font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: 28px; line-height: 1; color: var(--akzent); }
-.u-teil-nr span { font-size: 18px; color: var(--leise); }
-.u-text h2 { font-size: calc(clamp(44px, 5.6vw, 88px) * var(--ts)); line-height: .95; margin-bottom: clamp(24px, 3vw, 36px); }
-.u-beschreibung p { margin: 0 0 16px; max-width: 38em; font-size: 18px; line-height: 1.65; }
+.u-teil-nr { margin: 0 0 16px; font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: calc(28px * var(--schrift)); line-height: 1; color: var(--akzent); }
+.u-teil-nr span { font-size: calc(18px * var(--schrift)); color: var(--leise); }
+.u-text h2 { font-size: calc(calc(clamp(44px, 5.6vw, 88px) * var(--ts)) * var(--schrift)); line-height: .95; margin-bottom: clamp(24px, 3vw, 36px); }
+.u-beschreibung p { margin: 0 0 16px; max-width: 38em; font-size: calc(18px * var(--schrift)); line-height: 1.65; }
 .u-mehr { color: var(--akzent); white-space: nowrap; }
 .u-schritte { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px 28px; }
-.u-schritte li { padding-top: 18px; border-top: 1px solid var(--linie-stark); font-size: 15px; line-height: 1.55; color: var(--leise); }
-.u-schritte b { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text); }
-.u-schritt-nr { display: block; margin-bottom: 10px; font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: 26px; line-height: 1; color: var(--akzent); }
+.u-schritte li { padding-top: 18px; border-top: 1px solid var(--linie-stark); font-size: calc(15px * var(--schrift)); line-height: 1.55; color: var(--leise); }
+.u-schritte b { display: block; margin-bottom: 6px; font-size: calc(12px * var(--schrift)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text); }
+.u-schritt-nr { display: block; margin-bottom: 10px; font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); font-style: italic; font-size: calc(26px * var(--schrift)); line-height: 1; color: var(--akzent); }
 .u-preise { margin: clamp(40px, 5vw, 64px) 0 clamp(32px, 4vw, 48px); }
 .u-preise .label span { margin-left: 4px; color: var(--leise); }
 .preisgruppen.eine { grid-template-columns: 1fr; }
-.u-ausserdem { margin: 0 auto; padding-bottom: clamp(56px, 7vw, 100px); font-size: 16px; color: var(--leise); }
+.u-ausserdem { margin: 0 auto; padding-bottom: clamp(56px, 7vw, 100px); font-size: calc(16px * var(--schrift)); color: var(--leise); }
 
 /* Die anderen vier Bereiche als Karten, wie die Felder auf der Startseite */
 .u-weiter { background: var(--zwei); }
@@ -862,7 +863,7 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
 .u-karte::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, color-mix(in srgb, var(--dunkel) 82%, transparent), color-mix(in srgb, var(--dunkel) 0%, transparent) 62%); }
 .u-karte:hover img, .u-karte:focus-visible img { transform: scale(1.04); filter: brightness(1.1); }
 .u-karte-text { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 9cqw 8cqw; }
-.u-karte .l-nr { margin-bottom: 8px; font-size: clamp(22px, 9cqw, 34px); }
+.u-karte .l-nr { margin-bottom: 8px; font-size: calc(clamp(22px, 9cqw, 34px) * var(--schrift)); }
 .u-karte .l-wort { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); }
 
 @media (max-width: 1000px) {
@@ -875,8 +876,8 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
   .u-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .u-wort { font-size: calc(78px * var(--ts)); }
-  .u-intro, .u-beschreibung p { font-size: 16.5px; }
+  .u-wort { font-size: calc(calc(78px * var(--ts)) * var(--schrift)); }
+  .u-intro, .u-beschreibung p { font-size: calc(16.5px * var(--schrift)); }
   .u-schritte { grid-template-columns: 1fr 1fr; }
 }
 
@@ -885,23 +886,23 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
 .recht-raster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 120px); align-items: start; }
 .recht-kopf { position: sticky; top: calc(var(--kopf-hoehe) + 32px); }
 .recht-kopf .u-zurueck { display: block; width: fit-content; margin-bottom: clamp(20px, 2.4vw, 32px); }
-.recht-kopf h1 { margin: 0 0 clamp(24px, 3vw, 40px); font-size: calc(clamp(48px, 6.6vw, 108px) * var(--ts)); line-height: .9; letter-spacing: -.02em; }
+.recht-kopf h1 { margin: 0 0 clamp(24px, 3vw, 40px); font-size: calc(calc(clamp(48px, 6.6vw, 108px) * var(--ts)) * var(--schrift)); line-height: .9; letter-spacing: -.02em; }
 .recht-kopf .recht-wechsel { margin-bottom: 0; }
-.recht-hinweis { margin: 0 0 32px; max-width: 40em; font-size: 15px; line-height: 1.6; color: var(--leise); }
-.recht-text h2 { margin: clamp(48px, 5vw, 72px) 0 18px; font-size: calc(clamp(30px, 3vw, 42px) * var(--ts)); }
-.recht-text p { max-width: 40em; font-size: 17px; line-height: 1.65; }
+.recht-hinweis { margin: 0 0 32px; max-width: 40em; font-size: calc(15px * var(--schrift)); line-height: 1.6; color: var(--leise); }
+.recht-text h2 { margin: clamp(48px, 5vw, 72px) 0 18px; font-size: calc(calc(clamp(30px, 3vw, 42px) * var(--ts)) * var(--schrift)); }
+.recht-text p { max-width: 40em; font-size: calc(17px * var(--schrift)); line-height: 1.65; }
 .recht-text p a { color: var(--akzent); }
 .recht-punkte { list-style: none; margin: 0; padding: 0; max-width: 40em; }
-.recht-punkte li { position: relative; padding: 12px 0 12px 28px; border-top: 1px solid var(--linie-stark); font-size: 17px; line-height: 1.6; }
+.recht-punkte li { position: relative; padding: 12px 0 12px 28px; border-top: 1px solid var(--linie-stark); font-size: calc(17px * var(--schrift)); line-height: 1.6; }
 .recht-punkte li:last-child { border-bottom: 1px solid var(--linie-stark); }
 .recht-punkte li::before { content: ""; position: absolute; left: 4px; top: 23px; width: 7px; height: 7px; border-radius: 50%; background: var(--akzent); }
 .recht-punkte b { font-weight: 600; }
-.recht-stand { margin-top: clamp(48px, 5vw, 72px); font-size: 13px !important; color: var(--leise); }
+.recht-stand { margin-top: clamp(48px, 5vw, 72px); font-size: calc(13px * var(--schrift))!important; color: var(--leise); }
 .recht-liste { margin: 0; }
 .recht-liste div { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--linie-stark); }
 .recht-liste div:last-child { border-bottom: 1px solid var(--linie-stark); }
-.recht-liste dt { padding-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--akzent); }
-.recht-liste dd { margin: 0; font-size: 17px; line-height: 1.6; }
+.recht-liste dt { padding-top: 4px; font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--akzent); }
+.recht-liste dd { margin: 0; font-size: calc(17px * var(--schrift)); line-height: 1.6; }
 .recht-liste a { color: inherit; text-decoration: none; }
 .recht-liste a:hover { color: var(--akzent); }
 @media (max-width: 1000px) {
@@ -910,7 +911,7 @@ a.schnell-knopf:hover .schnell-haupt { text-decoration: underline; text-underlin
 }
 @media (max-width: 760px) {
   .recht-liste div { grid-template-columns: 1fr; gap: 4px; }
-  .recht-liste dd, .recht-text p { font-size: 16px; }
+  .recht-liste dd, .recht-text p { font-size: calc(16px * var(--schrift)); }
 }
 
 /* ================= FOTOS ================= */
@@ -952,7 +953,7 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
     position: absolute; top: 100%; left: 0; right: 0;
     background: var(--grund); padding: 4px var(--rand) 18px; border-bottom: 1px solid var(--linie);
   }
-  .kopf.offen .menue a { padding: 15px 0; border-bottom: 1px solid var(--linie); font-size: 13px; }
+  .kopf.offen .menue a { padding: 15px 0; border-bottom: 1px solid var(--linie); font-size: calc(13px * var(--schrift)); }
   .studio-raster { grid-template-columns: 1fr; }
   .studio-bilder { padding-left: clamp(40px, 12vw, 120px); }
 }
@@ -964,8 +965,8 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
   :root { --korn: url("../bilder/korn-fein.png"); }
   .hero-korn, .l-inhalt::before, .preisbild::after, .k::after, .s-bild::after, .rundgang::after, .fuss::after,
   .u-kopf-bild::after, .u-bild::after, .u-karte::after { background-size: 64px 64px; }
-  .fuss { font-size: 18px; }
-  .fuss h4 { font-size: 12.5px; letter-spacing: .18em; }
+  .fuss { font-size: calc(18px * var(--schrift)); }
+  .fuss h4 { font-size: calc(12.5px * var(--schrift)); letter-spacing: .18em; }
   /* Handy: „innskin“-Streifen größer – beide Fototeile gleich stark vergrößert (seitlich nur leere Haut
      abgeschnitten), damit sie nahtlos aneinander passen. 1020 = Breite des Ausschnitts um den Schriftzug */
   .fuss { --praegung-hoehe: calc(100cqw * 285 / 1020); --haut-hoehe: calc(100cqw * 820 / 1020); }
@@ -988,21 +989,21 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
   .leistungen { --sichtbar: 1; }
   .karussell-pfeil { width: 40px; height: 40px; }
   .leistung { aspect-ratio: 4 / 5; }   /* hoch genug, dass die Schrift unter den Gesichtern bleibt */
-  .l-wort { font-size: calc(54px * var(--ts)); }
+  .l-wort { font-size: calc(calc(54px * var(--ts)) * var(--schrift)); }
   .ev-editorial .label { margin: 0; }
   /* Kopfzeile am Handy: zusätzlich „Kontakt“ ausblenden, Knopf kleiner (Menü-Knopf ab Tablet, siehe oben) */
   .kopf-rechts a.text { display: none; }
   .innen { width: calc(100% - 2 * var(--rand)); }   /* am Handy etwas mehr Rand zum Lesen */
   .kopf .innen { gap: 12px; }
   .kopf-rechts { gap: 14px; }
-  .kopf-rechts .knopf { padding: 10px 14px; font-size: 10px; letter-spacing: .16em; }
+  .kopf-rechts .knopf { padding: 10px 14px; font-size: calc(10px * var(--schrift)); letter-spacing: .16em; }
 
   /* Kopfbereich: Logo, Unterzeile rechts, darunter groß die Frau; Slogan + Termin unter dem Bild */
   .hero-meta .mitte { display: none; }
   .hero { padding-bottom: 0; }
   .hero-buehne { height: calc(var(--W) * 1.21); overflow: hidden; }
   .hero-logo { top: calc(var(--W) * .03); }
-  .hero-unterzeile { top: calc(var(--W) * .211); font-size: 10.5px; letter-spacing: .14em; }
+  .hero-unterzeile { top: calc(var(--W) * .211); font-size: calc(10.5px * var(--schrift)); letter-spacing: .14em; }
   .hero-personen { width: calc(var(--W) * 1.7); height: calc(var(--W) * .957); left: calc(var(--W) * -.35); }
   .hero-zeile { display: none; }
 
@@ -1019,7 +1020,7 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
   #preise .reiter .kurz { display: inline; }
   #preise .reiter button, [data-kategorien] #preise .reiter button {
     justify-content: center; border: 0; border-radius: 0; padding: 14px 4px; background: none; box-shadow: none;
-    font-family: var(--schrift-text); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: var(--text);
+    font-family: var(--schrift-text); font-size: calc(11px * var(--schrift)); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: var(--text);
   }
   #preise .reiter button:not(:nth-child(3n)) { border-right: 1px solid var(--linie); }
   #preise .reiter button:nth-child(-n+6) { border-bottom: 1px solid var(--linie); }
@@ -1029,7 +1030,7 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
   /* Über uns am Handy: großes Foto mit Name, darunter zwei Bilder nebeneinander, dann Texte */
   .collage { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .k1 { grid-column: 1 / 7; grid-row: 1; aspect-ratio: 4 / 4.4; }
-  .collage-name { grid-column: 1 / 7; grid-row: 1; font-size: calc(56px * var(--ts)); }
+  .collage-name { grid-column: 1 / 7; grid-row: 1; font-size: calc(calc(56px * var(--ts)) * var(--schrift)); }
   .k2 { grid-column: 1 / 4; grid-row: 2; margin-top: 0; }
   .k3 { grid-column: 4 / 7; grid-row: 2; aspect-ratio: 1; }
   .k4, .collage-zitat { display: none; }
@@ -1039,9 +1040,9 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
 
   .studio-bilder { order: -1; padding: 0 0 110px 24px; }   /* Handy: erst die zwei Studiobilder, dann der Text */
   .s-klein { width: 44%; left: 0; }
-  .rundgang-start h3 { font-size: calc(34px * var(--ts)); }
+  .rundgang-start h3 { font-size: calc(calc(34px * var(--ts)) * var(--schrift)); }
   .studio-fakten div { grid-template-columns: 110px 1fr; }
-  .studio-fakten dd { font-size: 16px; }
+  .studio-fakten dd { font-size: calc(16px * var(--schrift)); }
   .rundgang { height: auto; aspect-ratio: 4 / 5; }
   .fuss-spalten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
   .fuss-spalten > :last-child { grid-column: 1 / -1; }   /* Kontakt über beide Spalten, damit die Adresse nicht bricht */
