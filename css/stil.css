@@ -950,10 +950,11 @@ section[id] { scroll-margin-top: var(--kopf-hoehe); }
 
 /* ---------- Handy ---------- */
 @media (max-width: 760px) {
-  /* Handy: dasselbe Filmkorn, nur kleiner gezeichnet – wirkt feiner */
-  :root {
-  --korn: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 200 200'><filter id='k'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.4' intercept='-.7'/><feFuncG type='linear' slope='2.4' intercept='-.7'/><feFuncB type='linear' slope='2.4' intercept='-.7'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23k)'/></svg>");
-  }
+  /* Handy: Filmkorn als fertiges, sehr feines Bild (192 Punkte auf 64 px = ein Korn pro Bildschirmpunkt);
+     das berechnete Korn wird am Handy grob vergrößert */
+  :root { --korn: url("../bilder/korn-fein.png"); }
+  .hero-korn, .l-inhalt::before, .preisbild::after, .k::after, .s-bild::after, .rundgang::after, .fuss::after,
+  .u-kopf-bild::after, .u-bild::after, .u-karte::after { background-size: 64px 64px; }
   .fuss { font-size: 18px; }
   .fuss h4 { font-size: 12.5px; letter-spacing: .18em; }
   /* Handy: „innskin“-Streifen größer – beide Fototeile gleich stark vergrößert (seitlich nur leere Haut
